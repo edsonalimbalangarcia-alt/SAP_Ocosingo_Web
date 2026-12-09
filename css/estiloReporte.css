@@ -1,0 +1,1405 @@
+/*
+ * ARCHIVO: css/estiloReporte.css
+ * FUNCIÓN: Panel y listado de reportes, estados y mapas.
+ * GUÍA: Lee cada SECCIÓN de arriba hacia abajo. Los selectores identifican
+ * elementos de HTML y las propiedades describen su apariencia.
+ * IMPORTANTE: Se conservó el orden de todas las reglas originales para no
+ * alterar la cascada CSS ni los resultados visuales.
+ */
+
+
+/* ======================================================================
+   SECCIÓN 01 — VARIABLES Y COLORES
+   Paleta general de Reportes.
+   ====================================================================== */
+
+:root {
+  --bg-main: #f4f7fa;
+  --text-main: #2b2b2b;
+  --bg-navbar: #ffffff;
+  --table-header-bg: #C4E2F5;
+  --table-header-text: #000000;
+  --table-row-bg: #ffffff;
+  --table-row-text: #2b2b2b;
+  --table-border: #e2e8f0;
+  /* Colores de Botones (Modo Claro) */
+  --btn-tema-bg: #f1f5f9;
+  --btn-tema-text: #2b2b2b;
+  --btn-regresar-bg: #e2e8f0;
+  --btn-regresar-text: #2C5EAD;
+  --btn-registrar-bg: #d1e7dd;
+  --btn-registrar-text: #0f5132;
+  --btn-pdf-bg: #f8d7da;
+  --btn-pdf-text: #842029;
+  --btn-salir-bg: #ffffff;
+  --btn-salir-text: #2C5EAD;
+}
+
+
+/* ======================================================================
+   SECCIÓN 02 — TEMA OSCURO
+   Paleta del modo oscuro.
+   ====================================================================== */
+
+body.dark-mode {
+  --bg-main: #0b1320;
+  --text-main: #e2e8f0;
+  --bg-navbar: #121c2d;
+  --table-header-bg: #153866;
+  --table-header-text: #4BB8FA;
+  --table-row-bg: #1e293b;
+  --table-row-text: #e2e8f0;
+  --table-border: #2d3748;
+  /* Colores de Botones (Modo Oscuro) */
+  --btn-tema-bg: #1e293b;
+  --btn-tema-text: #e2e8f0;
+  --btn-regresar-bg: #1e293b;
+  --btn-regresar-text: #4BB8FA;
+  --btn-registrar-bg: #0d3b22;
+  --btn-registrar-text: #75b798;
+  --btn-pdf-bg: #5c161d;
+  --btn-pdf-text: #ea868f;
+  --btn-salir-bg: transparent;
+  --btn-salir-text: #4BB8FA;
+}
+
+
+/* ======================================================================
+   SECCIÓN 03 — ESTILOS GENERALES
+   Tipografía, fondo y comportamiento global.
+   ====================================================================== */
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: "Roboto", sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  margin: 0;
+}
+
+
+/* ======================================================================
+   SECCIÓN 04 — BARRA DE NAVEGACIÓN DE REPORTES
+   Distribución de botones del encabezado.
+   ====================================================================== */
+
+.navbar-custom {
+  background-color: var(--bg-navbar);
+  padding: 15px 30px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.3s ease;
+  /* Distribución en 3 bloques */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Mantiene la barra fija al hacer scroll */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Comportamiento de cada zona en escritorio */
+
+.nav-left {
+  flex: 1;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.nav-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.nav-right {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+}
+
+
+/* ======================================================================
+   SECCIÓN 05 — BOTONES DE NAVEGACIÓN
+   Regresar, registrar, exportar y salir.
+   ====================================================================== */
+
+.btn-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: none;
+  transition: all 0.3s ease;
+  /* NUEVO: Margen horizontal para separar los botones */
+  margin: 0 10px;
+}
+
+.btn-nav:hover {
+  transform: translateY(-2px);
+  text-decoration: none;
+  filter: brightness(0.9);
+}
+
+.btn-tema {
+  background-color: var(--btn-tema-bg);
+  color: var(--btn-tema-text) !important;
+  border: 1px solid var(--table-border);
+}
+
+.btn-regresar {
+  background-color: var(--btn-regresar-bg);
+  color: var(--btn-regresar-text) !important;
+}
+
+.btn-registrar {
+  background-color: var(--btn-registrar-bg);
+  color: var(--btn-registrar-text) !important;
+}
+
+.btn-pdf {
+  background-color: var(--btn-pdf-bg);
+  color: var(--btn-pdf-text) !important;
+}
+
+.btn-salir {
+  background-color: var(--btn-salir-bg);
+  color: var(--btn-salir-text) !important;
+  border: 1px solid var(--btn-salir-text);
+}
+
+
+/* ======================================================================
+   SECCIÓN 06 — TABLA DE REPORTES BÁSICA
+   Contenedor y tabla de registros.
+   ====================================================================== */
+
+.table-container {
+  margin-top: 40px;
+  padding: 0 30px;
+}
+
+.table-title {
+  color: var(--btn-regresar-text);
+  font-size: 1.4rem;
+  font-weight: bold;
+  margin-bottom: 15px;
+  transition: color 0.3s ease;
+}
+
+.table-custom {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table-custom thead {
+  background-color: var(--table-header-bg);
+  color: var(--table-header-text);
+  transition: background-color 0.3s ease;
+}
+
+.table-custom th {
+  border: none;
+  padding: 15px;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+.table-custom tbody tr {
+  background-color: var(--table-row-bg);
+  color: var(--table-row-text);
+  transition: background-color 0.3s ease;
+}
+
+.table-custom tbody tr:hover {
+  filter: brightness(0.95);
+}
+
+.table-custom td {
+  border-bottom: 1px solid var(--table-border);
+  padding: 15px;
+  vertical-align: middle;
+}
+
+
+/* ======================================================================
+   SECCIÓN 07 — ACCIONES POR REPORTE
+   Iconos de editar y eliminar.
+   ====================================================================== */
+
+.action-icon {
+  font-size: 1.2rem;
+  transition: transform 0.2s;
+}
+
+.action-icon:hover {
+  transform: scale(1.2);
+}
+
+.icon-edit {
+  color: #fca311;
+}
+
+.icon-delete {
+  color: #ff6b6b;
+}
+
+
+/* ======================================================================
+   SECCIÓN 08 — SELECCIÓN DE ESTADO Y AVISOS
+   Selector de estado y diálogos.
+   ====================================================================== */
+
+.select-estado {
+  border: 1px solid var(--table-border);
+  border-radius: 5px;
+  padding: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.swal2-popup {
+  border-radius: 15px !important;
+  font-family: "Roboto", sans-serif;
+}
+
+
+/* ======================================================================
+   SECCIÓN 09 — ADAPTACIÓN INICIAL A DISPOSITIVOS
+   Ajustes responsivos de la tabla.
+   ====================================================================== */
+
+@media (max-width: 992px) {
+  .navbar-custom {
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+    gap: 15px;
+    /* Mayor separación vertical entre los bloques principales */
+  }
+
+  .nav-left, .nav-center, .nav-right {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    /* Permite que los botones bajen a la siguiente línea si no caben */
+    gap: 12px;
+    /* Separación garantizada entre los botones de un mismo bloque */
+  }
+
+  .nav-left {
+    justify-content: flex-start;
+  }
+
+  .btn-nav {
+    margin: 5px;
+    /* Margen de seguridad extra alrededor de cada botón */
+    padding: 10px 16px;
+    /* Altura mejorada para que sea más fácil tocarlos en celular */
+    font-size: 0.9rem;
+    flex: 1 1 auto;
+    /* Permite que los botones crezcan un poco para llenar espacios vacíos de forma estética */
+    text-align: center;
+  }
+}
+
+
+/* ======================================================================
+   SECCIÓN 10 — VARIABLES ESPECÍFICAS DEL PANEL DE REPORTES
+   Variables para la nueva presentación de Reportes.
+   ====================================================================== */
+
+:root {
+  --panel-card: #ffffff;
+  --panel-soft: #f7fafc;
+  --panel-muted: #5C7C9C;
+}
+
+body.dark-mode {
+  --panel-card: #121c2d;
+  --panel-soft: #1e293b;
+  --panel-muted: #8BA2B5;
+}
+
+
+/* ======================================================================
+   SECCIÓN 11 — BARRA Y BOTÓN DE MAPA
+   Encabezado para consultar ubicaciones.
+   ====================================================================== */
+
+.report-navbar {
+  gap: 18px;
+}
+
+.btn-map-main {
+  background: rgba(21,145,220,.10);
+  color: #1591DC !important;
+  border: 1px solid rgba(21,145,220,.25);
+}
+
+.btn-map-main:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* ======================================================================
+   SECCIÓN 12 — PRESENTACIÓN DE REPORTES
+   Sección principal y título del módulo.
+   ====================================================================== */
+
+.report-page {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 34px 30px 60px;
+}
+
+.report-hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  background: var(--panel-card);
+  border: 1px solid var(--table-border);
+  border-radius: 20px;
+  padding: 28px 30px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.05);
+}
+
+.eyebrow {
+  display: block;
+  color: #1591DC;
+  font-size: .78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 6px;
+}
+
+.report-hero h1 {
+  margin: 0 0 8px;
+  font-size: 1.85rem;
+  color: var(--btn-regresar-text);
+}
+
+.report-hero p {
+  margin: 0;
+  color: var(--panel-muted);
+  max-width: 720px;
+}
+
+.report-hero-note {
+  min-width: 210px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(21,145,220,.08);
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+
+.report-hero-note i {
+  font-size: 1.7rem;
+  color: #1591DC;
+}
+
+.report-hero-note strong {
+  display: block;
+  font-size: 1.45rem;
+  color: var(--text-main);
+}
+
+.report-hero-note span {
+  display: block;
+  color: var(--panel-muted);
+  font-size: .84rem;
+}
+
+
+/* ======================================================================
+   SECCIÓN 13 — TARJETAS DE RESUMEN
+   Indicadores de reportes registrados.
+   ====================================================================== */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.summary-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--panel-card);
+  border: 1px solid var(--table-border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  min-height: 105px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.04);
+}
+
+.summary-card span {
+  color: var(--panel-muted);
+  font-size: .86rem;
+}
+
+.summary-card strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 1.8rem;
+  color: var(--text-main);
+}
+
+.summary-card i {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  font-size: 2rem;
+  color: rgba(21,145,220,.22);
+}
+
+
+/* ======================================================================
+   SECCIÓN 14 — FILTROS Y BUSCADOR
+   Selección y búsqueda de registros.
+   ====================================================================== */
+
+.filter-card {
+  background: var(--panel-card);
+  border: 1px solid var(--table-border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.filter-field label {
+  display: block;
+  color: var(--panel-muted);
+  font-size: .76rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.filter-field input, .filter-field select {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--table-border);
+  background: var(--panel-soft);
+  color: var(--text-main);
+  border-radius: 10px;
+  padding: 9px 11px;
+  outline: none;
+}
+
+.search-box {
+  position: relative;
+}
+
+.search-box i {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #1591DC;
+}
+
+.search-box input {
+  padding-left: 38px;
+}
+
+.btn-filter-reset {
+  min-height: 42px;
+  border: 1px solid var(--table-border);
+  border-radius: 10px;
+  background: var(--panel-soft);
+  color: var(--text-main);
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.filter-result {
+  margin-top: 11px;
+  color: var(--panel-muted);
+  font-size: .84rem;
+}
+
+
+/* ======================================================================
+   SECCIÓN 15 — AVISOS DEL MAPA
+   Mensajes para ubicación.
+   ====================================================================== */
+
+.maps-warning {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: rgba(252,163,17,.08);
+  border: 1px solid rgba(252,163,17,.28);
+  color: var(--text-main);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+
+.maps-warning i {
+  color: #fca311;
+  margin-top: 3px;
+}
+
+.maps-warning code {
+  color: #1591DC;
+}
+
+
+/* ======================================================================
+   SECCIÓN 16 — TABLA DETALLADA DE REPORTES
+   Columnas y datos principales.
+   ====================================================================== */
+
+.report-table-card {
+  background: var(--panel-card);
+  border: 1px solid var(--table-border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,.04);
+}
+
+.report-table {
+  margin-bottom: 0;
+}
+
+.report-table th {
+  white-space: nowrap;
+}
+
+.report-table td {
+  min-width: 120px;
+}
+
+.cell-primary {
+  font-weight: 600;
+  color: var(--table-row-text);
+}
+
+.cell-secondary {
+  color: #1591DC;
+  font-size: .82rem;
+  margin-top: 4px;
+}
+
+.description-preview {
+  max-width: 320px;
+  color: var(--panel-muted);
+  font-size: .82rem;
+  margin-top: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.location-address {
+  max-width: 300px;
+}
+
+.location-address i {
+  color: #1591DC;
+  margin-right: 5px;
+}
+
+.folio-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(21,145,220,.10);
+  color: #1591DC;
+  font-weight: 800;
+  font-size: .82rem;
+}
+
+
+/* ======================================================================
+   SECCIÓN 17 — UBICACIÓN Y ESTADO POR REGISTRO
+   Mapa, folio y estado del reporte.
+   ====================================================================== */
+
+.inline-map-btn {
+  margin-top: 8px;
+  border: 0;
+  background: transparent;
+  color: #1591DC;
+  padding: 0;
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.inline-map-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.no-location {
+  display: block;
+  margin-top: 7px;
+  color: var(--panel-muted);
+  font-size: .8rem;
+}
+
+.status-badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: .76rem;
+  font-weight: 800;
+}
+
+.status-pendiente {
+  background: rgba(252,163,17,.13);
+  color: #b86d00;
+}
+
+.status-atendido {
+  background: rgba(21,145,220,.13);
+  color: #0c6ca5;
+}
+
+.status-solucionado {
+  background: rgba(40,167,69,.13);
+  color: #218838;
+}
+
+.status-cancelado, .status-fallido {
+  background: rgba(220,53,69,.12);
+  color: #b02a37;
+}
+
+body.dark-mode .status-pendiente {
+  color: #ffc66d;
+}
+
+body.dark-mode .status-atendido {
+  color: #7ed0ff;
+}
+
+body.dark-mode .status-solucionado {
+  color: #75b798;
+}
+
+body.dark-mode .status-cancelado, body.dark-mode .status-fallido {
+  color: #ea868f;
+}
+
+
+/* ======================================================================
+   SECCIÓN 18 — CAMBIO RÁPIDO DE ESTADO Y ACCIONES
+   Botones para gestionar un reporte.
+   ====================================================================== */
+
+.quick-status {
+  width: 135px;
+  border: 1px solid var(--table-border);
+  border-radius: 8px;
+  background: var(--panel-soft);
+  color: var(--text-main);
+  font-size: .78rem;
+  padding: 6px 8px;
+}
+
+.action-group {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.action-btn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 1px solid var(--table-border);
+  background: var(--panel-soft);
+  cursor: pointer;
+  text-decoration: none !important;
+}
+
+.action-btn.edit {
+  color: #fca311;
+}
+
+.action-btn.delete {
+  color: #ff6b6b;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+}
+
+
+/* ======================================================================
+   SECCIÓN 19 — ESTADO VACÍO
+   Mensaje cuando no hay resultados.
+   ====================================================================== */
+
+.empty-state {
+  padding: 55px 20px;
+  text-align: center;
+  color: var(--panel-muted);
+}
+
+.empty-state i {
+  display: block;
+  font-size: 2rem;
+  color: #1591DC;
+  margin-bottom: 10px;
+}
+
+.empty-state strong, .empty-state span {
+  display: block;
+}
+
+
+/* ======================================================================
+   SECCIÓN 20 — MODAL DEL MAPA
+   Ventana de ubicación y detalles.
+   ====================================================================== */
+
+.map-modal-content {
+  background: var(--panel-card);
+  color: var(--text-main);
+  border: 1px solid var(--table-border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.map-modal-header {
+  border-bottom: 1px solid var(--table-border);
+  align-items: center;
+}
+
+.map-modal-header .close {
+  color: var(--text-main);
+  text-shadow: none;
+  opacity: .8;
+}
+
+.general-map {
+  width: 100%;
+  min-height: 620px;
+  background: var(--panel-soft);
+}
+
+.map-info {
+  min-width: 190px;
+  display: grid;
+  gap: 4px;
+}
+
+.map-info strong {
+  color: #1591DC;
+  font-size: 1rem;
+}
+
+.map-info span {
+  font-weight: 700;
+}
+
+.map-info small {
+  color: #5C7C9C;
+}
+
+.map-info b {
+  margin-top: 3px;
+  font-size: .78rem;
+}
+
+
+/* ======================================================================
+   SECCIÓN 21 — PRIMEROS AJUSTES RESPONSIVOS
+   Adaptación de la tabla y panel a distintos anchos.
+   ====================================================================== */
+
+@media (max-width: 1100px) {
+  .summary-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .filter-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .search-field {
+    grid-column: 1 / -1;
+  }
+
+  .filter-reset-wrap {
+    display: flex;
+    align-items: end;
+  }
+}
+
+@media (max-width: 768px) {
+  .report-page {
+    padding: 20px 12px 40px;
+  }
+
+  .report-hero {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 22px 18px;
+  }
+
+  .report-hero-note {
+    min-width: 0;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-field {
+    grid-column: auto;
+  }
+
+  .filter-reset-wrap .btn-filter-reset {
+    width: 100%;
+  }
+
+  .general-map {
+    min-height: 450px;
+  }
+}
+
+
+/* ======================================================================
+   SECCIÓN 22 — AJUSTES DE LA BARRA DE NAVEGACIÓN
+   Reorganización del menú de reportes.
+   ====================================================================== */
+
+.navbar-custom.report-navbar {
+  width: 100%;
+  padding: 14px clamp(16px, 3vw, 46px);
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) auto minmax(250px, 1fr);
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid var(--table-border);
+  box-shadow: 0 3px 14px rgba(11, 19, 32, .05);
+}
+
+.report-navbar .nav-left,
+.report-navbar .nav-center,
+.report-navbar .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+}
+
+.report-navbar .nav-left {
+  justify-content: flex-start;
+}
+
+.report-navbar .nav-center {
+  justify-content: center;
+}
+
+.report-navbar .nav-right {
+  justify-content: flex-end;
+}
+
+.report-navbar .btn-nav {
+  margin: 0;
+  min-height: 42px;
+  padding: 9px 16px;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+
+/* ======================================================================
+   SECCIÓN 23 — CONTENEDORES Y TARJETAS REFINADOS
+   Mejoras de presentación y jerarquía visual.
+   ====================================================================== */
+
+.report-page {
+  width: min(1480px, calc(100% - 40px));
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 34px 0 64px;
+}
+
+.report-hero {
+  border-radius: 22px;
+  padding: 30px 32px;
+  min-height: 150px;
+  box-shadow: 0 10px 30px rgba(11, 19, 32, .06);
+}
+
+.report-hero-copy {
+  min-width: 0;
+}
+
+.report-hero h1 {
+  font-size: clamp(1.85rem, 3vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.report-hero p {
+  max-width: 780px;
+  line-height: 1.6;
+}
+
+.report-hero-note {
+  min-width: 250px;
+  border: 1px solid rgba(21, 145, 220, .18);
+}
+
+.summary-grid {
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.summary-card {
+  min-height: 112px;
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: 0 7px 22px rgba(11, 19, 32, .045);
+}
+
+.summary-card strong {
+  font-size: 1.9rem;
+}
+
+
+/* ======================================================================
+   SECCIÓN 24 — FILTROS Y TABLA REFINADOS
+   Ajustes de componentes principales.
+   ====================================================================== */
+
+.filter-card {
+  border-radius: 18px;
+  padding: 18px 20px 14px;
+  box-shadow: 0 7px 22px rgba(11, 19, 32, .04);
+}
+
+.filter-field input, .filter-field select, .btn-filter-reset {
+  min-height: 44px;
+  border-radius: 11px;
+}
+
+.filter-result {
+  margin-top: 12px;
+}
+
+.maps-warning {
+  align-items: center;
+  border-radius: 16px;
+  padding: 15px 18px;
+}
+
+.maps-warning > i {
+  font-size: 1.1rem;
+}
+
+.maps-warning div {
+  display: grid;
+  gap: 3px;
+}
+
+.maps-warning span {
+  color: var(--panel-muted);
+  line-height: 1.5;
+  font-size: .88rem;
+}
+
+.report-table-card {
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(11, 19, 32, .055);
+}
+
+.report-table {
+  width: 100%;
+  min-width: 1080px;
+  table-layout: auto;
+}
+
+.report-table th {
+  padding: 15px 16px;
+  font-size: .76rem;
+  letter-spacing: .045em;
+  vertical-align: middle;
+}
+
+.report-table td {
+  padding: 16px;
+  vertical-align: middle;
+}
+
+.report-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.folio-badge {
+  white-space: nowrap;
+}
+
+.cell-primary {
+  line-height: 1.4;
+}
+
+.cell-secondary {
+  margin-top: 5px;
+}
+
+.description-preview {
+  max-width: 360px;
+  line-height: 1.45;
+  margin-top: 7px;
+}
+
+.location-address {
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+  max-width: 390px;
+  line-height: 1.45;
+}
+
+.location-address i {
+  margin-top: 3px;
+}
+
+.location-address span {
+  min-width: 0;
+}
+
+
+/* ======================================================================
+   SECCIÓN 25 — ACCIONES Y ENLACES DE UBICACIÓN
+   Botones y texto para mostrar direcciones.
+   ====================================================================== */
+
+.map-location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px 13px;
+  align-items: center;
+  margin-top: 9px;
+}
+
+.inline-map-btn, .google-maps-link, .text-location-only {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: .79rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.inline-map-btn, .google-maps-link {
+  color: #1591DC;
+  text-decoration: none !important;
+}
+
+.inline-map-btn:hover:not(:disabled), .google-maps-link:hover {
+  color: #0c6ca5;
+}
+
+.text-location-only {
+  color: var(--panel-muted);
+  font-weight: 600;
+}
+
+.inline-map-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+
+/* ======================================================================
+   SECCIÓN 26 — CONTROLES DE ESTADO Y MODAL
+   Ajustes del menú de acciones y ventana de mapa.
+   ====================================================================== */
+
+.quick-status {
+  width: 140px;
+  min-height: 36px;
+}
+
+.action-group {
+  gap: 7px;
+}
+
+.action-btn {
+  width: 39px;
+  height: 39px;
+}
+
+.map-modal-content {
+  border-radius: 20px;
+}
+
+.map-modal-header {
+  padding: 16px 20px;
+}
+
+.general-map {
+  min-height: min(620px, 72vh);
+}
+
+.map-info {
+  max-width: 270px;
+  line-height: 1.35;
+}
+
+
+/* ======================================================================
+   SECCIÓN 27 — CORRECCIONES DEL MODO OSCURO
+   Colores y contraste de las tarjetas.
+   ====================================================================== */
+
+body.dark-mode .report-hero,
+body.dark-mode .summary-card,
+body.dark-mode .filter-card,
+body.dark-mode .report-table-card {
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .22);
+}
+
+
+/* ======================================================================
+   SECCIÓN 28 — RESPONSIVO DE LOS DISEÑOS NUEVOS
+   Ajustes adicionales para móviles.
+   ====================================================================== */
+
+@media (max-width: 1220px) {
+  .navbar-custom.report-navbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .report-navbar .nav-center {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .report-navbar .nav-right {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 900px) {
+  .navbar-custom.report-navbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 14px;
+  }
+
+  .report-navbar .nav-left,
+  .report-navbar .nav-center,
+  .report-navbar .nav-right {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .report-navbar .btn-nav {
+    flex: 0 1 auto;
+    margin: 0;
+  }
+
+  .report-page {
+    width: min(100% - 24px, 1480px);
+    padding-top: 22px;
+  }
+
+  .report-hero {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px 20px;
+  }
+
+  .report-hero-note {
+    min-width: 0;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .search-field {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .report-navbar .btn-nav {
+    width: 100%;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-field {
+    grid-column: auto;
+  }
+
+  .report-hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .report-page {
+    width: min(100% - 18px, 1480px);
+  }
+
+  .general-map {
+    min-height: 440px;
+  }
+}
+
+/* ===== SAP Ocosingo 2026: mapa Leaflet ===== */
+
+
+/* ======================================================================
+   SECCIÓN 29 — MAPA LEAFLET
+   Interfaz y avisos del mapa abierto.
+   ====================================================================== */
+
+.general-map {
+  min-height: 560px;
+  width: 100%;
+  background: #eaf3f9;
+}
+
+.leaflet-container {
+  font-family: "Roboto", Arial, sans-serif;
+}
+
+.map-info {
+  min-width: 210px;
+  display: grid;
+  gap: 4px;
+  color: #20364d;
+}
+
+.map-info strong {
+  color: #1591DC;
+  font-size: 1rem;
+}
+
+.map-info span {
+  font-weight: 700;
+}
+
+.map-info small {
+  line-height: 1.35;
+}
+
+.map-info b {
+  margin-top: 4px;
+  font-size: .78rem;
+}
+
+.map-provider-banner {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: rgba(21,145,220,.07);
+  border: 1px solid rgba(21,145,220,.18);
+  color: var(--panel-muted);
+}
+
+.map-provider-banner i {
+  color: #1591DC;
+  margin-top: 3px;
+}
+
+.reference-line {
+  display: block;
+  margin-top: 6px;
+  color: var(--panel-muted);
+  font-size: .8rem;
+}
+
+
+/* ======================================================================
+   SECCIÓN 30 — ENLACES EXTERNOS DE MAPAS
+   Estilo de enlaces a ubicación.
+   ====================================================================== */
+
+.map-location-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+  align-items: center;
+}
+
+.osm-external-link {
+  color: #1591DC;
+  font-size: .82rem;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.osm-external-link:hover {
+  text-decoration: underline !important;
+}
+
+
+/* ======================================================================
+   SECCIÓN 31 — AJUSTES MÓVILES DEL MAPA
+   Tamaño del mapa en celulares.
+   ====================================================================== */
+
+@media (max-width: 760px) {
+  .general-map {
+    min-height: 430px;
+  }
+}

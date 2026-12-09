@@ -1,0 +1,428 @@
+/*
+ * ARCHIVO: css/styleLogin.css
+ * FUNCIÓN: Pantalla para iniciar sesión.
+ * GUÍA: Lee cada SECCIÓN de arriba hacia abajo. Los selectores identifican
+ * elementos de HTML y las propiedades describen su apariencia.
+ * IMPORTANTE: Se conservó el orden de todas las reglas originales para no
+ * alterar la cascada CSS ni los resultados visuales.
+ */
+
+
+/* ======================================================================
+   SECCIÓN 01 — VARIABLES DEL INICIO DE SESIÓN
+   Paleta propia de la página de acceso.
+   ====================================================================== */
+
+:root {
+  --login-surface: #fff;
+  --login-text: #17324d;
+  --login-muted: #5C7C9C;
+  --login-border: #d9e8f2;
+  --login-soft: #f5f9fc;
+}
+
+
+/* ======================================================================
+   SECCIÓN 02 — TEMA OSCURO
+   Colores cuando se activa el modo oscuro.
+   ====================================================================== */
+
+body.dark-mode {
+  --login-surface: #121C2D;
+  --login-text: #e8f1fa;
+  --login-muted: #8BA2B5;
+  --login-border: #2D3748;
+  --login-soft: #1E293B;
+}
+
+
+/* ======================================================================
+   SECCIÓN 03 — DISEÑO GENERAL Y ENCABEZADO
+   Estructura principal, logotipo y controles superiores.
+   ====================================================================== */
+
+.login-page {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--login-surface);
+  color: var(--login-text);
+  font-family: "Roboto",sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-header {
+  position: relative;
+  z-index: 5;
+}
+
+.login-logo {
+  width: 116px !important;
+  max-height: 72px !important;
+  object-fit: contain;
+}
+
+.login-header-actions {
+  gap: 9px;
+}
+
+
+/* ======================================================================
+   SECCIÓN 04 — FONDO DE PANTALLA Y DISTRIBUCIÓN
+   Imagen, superposición y columnas del inicio de sesión.
+   ====================================================================== */
+
+.login-main {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 650px;
+  overflow: hidden;
+}
+
+.login-background, .login-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.login-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.login-overlay {
+  background: linear-gradient(90deg,rgba(5,25,52,.94),rgba(10,48,84,.82) 48%,rgba(8,32,60,.74));
+}
+
+.login-shell {
+  position: relative;
+  z-index: 2;
+  width: min(1180px,calc(100% - 40px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0,1.05fr) minmax(380px,.65fr);
+  gap: 55px;
+  align-items: center;
+  padding: 54px 0;
+}
+
+
+/* ======================================================================
+   SECCIÓN 05 — INFORMACIÓN DEL SISTEMA
+   Bloque de presentación, información y nota de seguridad.
+   ====================================================================== */
+
+.login-info-panel {
+  color: #fff;
+}
+
+.login-info-panel .sap-eyebrow {
+  color: #4BB8FA !important;
+}
+
+.login-info-panel h1 {
+  font-size: clamp(2.5rem,4.2vw,4.3rem);
+  line-height: 1.04;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  margin: 11px 0 18px;
+  max-width: 760px;
+}
+
+.login-info-panel>p {
+  color: #d6e8f7;
+  line-height: 1.7;
+  font-size: 1.05rem;
+  max-width: 720px;
+}
+
+.login-context-list {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.login-context-list>div {
+  display: flex;
+  gap: 11px;
+  padding: 15px;
+  border: 1px solid rgba(255,255,255,.14);
+  background: rgba(255,255,255,.06);
+  border-radius: 15px;
+}
+
+.login-context-list>div>i {
+  color: #4BB8FA;
+  margin-top: 3px;
+}
+
+.login-context-list span {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-context-list strong {
+  font-size: .9rem;
+}
+
+.login-context-list small {
+  color: #bcd0e2;
+  line-height: 1.4;
+  margin-top: 3px;
+}
+
+.login-security-note {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: rgba(0,0,0,.16);
+  color: #cfe2f1;
+  font-size: .82rem;
+  max-width: 720px;
+}
+
+.login-security-note i {
+  color: #4BB8FA;
+  margin-top: 2px;
+}
+
+
+/* ======================================================================
+   SECCIÓN 06 — TARJETA DE ACCESO
+   Panel con el título de inicio de sesión.
+   ====================================================================== */
+
+.login-card {
+  background: var(--login-surface) !important;
+  border: 1px solid var(--login-border);
+  border-radius: 22px;
+  padding: 30px;
+  box-shadow: 0 22px 60px rgba(0,0,0,.28) !important;
+}
+
+.login-card-heading {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 25px;
+}
+
+.login-icon {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  border-radius: 15px;
+  background: rgba(21,145,220,.10);
+  color: #1591DC;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+}
+
+.login-card-heading h2 {
+  margin: 2px 0 4px;
+  color: var(--login-text);
+  font-size: 1.65rem;
+  font-weight: 800;
+}
+
+.login-card-heading p {
+  margin: 0;
+  color: var(--login-muted);
+  font-size: .88rem;
+}
+
+
+/* ======================================================================
+   SECCIÓN 07 — CAMPOS DE USUARIO Y CONTRASEÑA
+   Inputs, etiquetas, iconos y botón para ver contraseña.
+   ====================================================================== */
+
+.input-group-custom {
+  margin-bottom: 18px;
+}
+
+.input-group-custom label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 700;
+  color: var(--login-text);
+  font-size: .86rem;
+}
+
+.login-input-wrap {
+  position: relative;
+}
+
+.login-input-wrap>i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #1591DC;
+}
+
+.input-group-custom input {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 48px 11px 42px;
+  border: 1px solid var(--login-border);
+  background: var(--login-soft);
+  color: var(--login-text);
+  border-radius: 12px !important;
+}
+
+.input-group-custom input:focus {
+  outline: none;
+  border-color: #1591DC;
+  box-shadow: 0 0 0 4px rgba(21,145,220,.12);
+}
+
+.password-toggle {
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border: 0;
+  background: transparent;
+  color: var(--login-muted);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  background: rgba(21,145,220,.08);
+  color: #1591DC;
+}
+
+
+/* ======================================================================
+   SECCIÓN 08 — ENVIAR Y RECUPERAR ACCESO
+   Botón de entrar y ayuda contextual.
+   ====================================================================== */
+
+.btn-submit {
+  width: 100%;
+  border: 0;
+  margin-top: 4px;
+}
+
+.login-help {
+  display: flex;
+  gap: 9px;
+  color: var(--login-muted);
+  font-size: .8rem;
+  line-height: 1.45;
+  border-top: 1px solid var(--login-border);
+  padding-top: 18px;
+  margin-top: 20px;
+}
+
+.login-help i {
+  color: #1591DC;
+  margin-top: 2px;
+}
+
+
+/* ======================================================================
+   SECCIÓN 09 — PIE DE PÁGINA
+   Enlaces e información inferior.
+   ====================================================================== */
+
+.login-footer {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px max(22px,5vw);
+  background: #06111f;
+  color: #9fb4c7;
+  font-size: .82rem;
+}
+
+.login-footer a {
+  color: #d7e9f8;
+  text-decoration: none;
+}
+
+.login-footer a:hover {
+  color: #4BB8FA;
+}
+
+
+/* ======================================================================
+   SECCIÓN 10 — ADAPTACIÓN A DISPOSITIVOS
+   Columnas y tamaños para tabletas y celulares.
+   ====================================================================== */
+
+@media (max-width:1000px) {
+  .login-shell {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .login-info-panel h1 {
+    font-size: 2.8rem;
+  }
+
+  .login-context-list {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .login-card {
+    max-width: 620px;
+    width: 100%;
+    margin: auto;
+  }
+}
+
+@media (max-width:700px) {
+  .login-main {
+    min-height: 0;
+  }
+
+  .login-shell {
+    width: min(100% - 24px,1180px);
+    padding: 32px 0;
+  }
+
+  .login-info-panel h1 {
+    font-size: 2.25rem;
+  }
+
+  .login-info-panel>p {
+    font-size: .95rem;
+  }
+
+  .login-context-list {
+    grid-template-columns: 1fr;
+  }
+
+  .login-header-actions .sap-btn span {
+    display: none;
+  }
+
+  .login-header-actions .sap-btn {
+    width: 42px;
+    padding: 0 !important;
+  }
+
+  .login-footer {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 14px;
+  }
+
+  .login-card {
+    padding: 24px 20px;
+  }
+}

@@ -1,0 +1,257 @@
+/*
+ * ARCHIVO: css/estiloEditarCliente.css
+ * FUNCIÓN: Formulario para modificar datos de clientes.
+ * GUÍA: Lee cada SECCIÓN de arriba hacia abajo. Los selectores identifican
+ * elementos de HTML y las propiedades describen su apariencia.
+ * IMPORTANTE: Se conservó el orden de todas las reglas originales para no
+ * alterar la cascada CSS ni los resultados visuales.
+ */
+
+
+/* ======================================================================
+   SECCIÓN 01 — VARIABLES Y COLORES
+   Configuración general de colores y superficies.
+   ====================================================================== */
+
+:root {
+  --azul-oscuro: #2C5EAD;
+  --azul-medio: #1591DC;
+  --azul-claro: #4BB8FA;
+  --azul-palido: #C4E2F5;
+  --bg-main: #f4f7fb;
+  --bg-card: #fff;
+  --bg-soft: #f8fbfe;
+  --text-main: #26364a;
+  --text-muted: #5C7C9C;
+  --border: #dce8f3;
+  --shadow: 0 18px 45px rgba(44,94,173,.12);
+}
+
+
+/* ======================================================================
+   SECCIÓN 02 — MODO OSCURO
+   Colores para el tema nocturno.
+   ====================================================================== */
+
+body.dark-mode {
+  --bg-main: #0B1320;
+  --bg-card: #121C2D;
+  --bg-soft: #0C1B3F;
+  --text-main: #e6edf5;
+  --text-muted: #8BA2B5;
+  --border: #2D3748;
+  --shadow: 0 18px 45px rgba(0,0,0,.34);
+}
+
+
+/* ======================================================================
+   SECCIÓN 03 — BASE GENERAL
+   Reglas del cuerpo de la página.
+   ====================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: "Roboto",Arial,sans-serif;
+  transition: .25s ease;
+}
+
+
+/* ======================================================================
+   SECCIÓN 04 — BARRA SUPERIOR
+   Navegación y botón de cambio de tema.
+   ====================================================================== */
+
+.navbar-custom {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  min-height: 76px;
+  padding: 12px clamp(18px,4vw,48px) !important;
+  background: var(--bg-card) !important;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 18px rgba(15,45,78,.05) !important;
+}
+
+.navbar-brand {
+  color: var(--azul-oscuro) !important;
+  font-size: .94rem;
+  font-weight: 650;
+}
+
+body.dark-mode .navbar-brand {
+  color: var(--azul-claro) !important;
+}
+
+.btn-tema {
+  min-height: 42px !important;
+  border-radius: 999px !important;
+  padding: 0 16px !important;
+  background: var(--bg-soft) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-main) !important;
+  font-weight: 600;
+}
+
+
+/* ======================================================================
+   SECCIÓN 05 — CONTENEDOR Y TARJETA
+   Estructura de la pantalla de edición.
+   ====================================================================== */
+
+.form-wrapper {
+  min-height: calc(100vh - 76px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 36px 18px;
+}
+
+.form-card {
+  width: min(720px,100%);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 32px clamp(22px,5vw,44px);
+  box-shadow: var(--shadow);
+}
+
+
+/* ======================================================================
+   SECCIÓN 06 — TÍTULO DEL FORMULARIO
+   Textos que identifican la edición del cliente.
+   ====================================================================== */
+
+.form-title {
+  margin: 0 0 26px;
+  padding: 0 0 18px;
+  border-bottom: 1px solid var(--border);
+  color: var(--azul-oscuro);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+body.dark-mode .form-title {
+  color: var(--azul-claro);
+}
+
+
+/* ======================================================================
+   SECCIÓN 07 — CAMPOS DEL CLIENTE
+   Etiquetas y controles para editar datos.
+   ====================================================================== */
+
+.form-group {
+  margin-bottom: 17px !important;
+}
+
+.form-group label {
+  display: block;
+  color: var(--text-muted) !important;
+  font-size: .82rem;
+  font-weight: 700 !important;
+  margin-bottom: 7px;
+}
+
+.form-control {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  color: var(--text-main);
+  padding: 10px 13px;
+  box-shadow: none !important;
+  transition: .2s ease;
+}
+
+.form-control:focus {
+  border-color: var(--azul-claro);
+  box-shadow: 0 0 0 3px rgba(75,184,250,.14) !important;
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+
+select.form-control {
+  height: 48px;
+}
+
+
+/* ======================================================================
+   SECCIÓN 08 — BOTÓN PARA GUARDAR
+   Botón principal y efecto al pasar el ratón.
+   ====================================================================== */
+
+.btn-primary {
+  min-height: 48px;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--azul-oscuro) !important;
+  font-weight: 650;
+  box-shadow: none !important;
+}
+
+.btn-primary:hover {
+  background: var(--azul-medio) !important;
+  transform: translateY(-1px);
+}
+
+
+/* ======================================================================
+   SECCIÓN 09 — VALIDACIÓN Y MENSAJES
+   Avisos de error y de resultado.
+   ====================================================================== */
+
+.alert {
+  border: 0;
+  border-radius: 12px;
+}
+
+.error-msg {
+  color: #c93f4d !important;
+}
+
+.input-error {
+  border-color: #c93f4d !important;
+}
+
+
+/* ======================================================================
+   SECCIÓN 10 — ADAPTACIÓN A CELULARES
+   Ajustes para anchos reducidos.
+   ====================================================================== */
+
+@media (max-width:600px) {
+  .navbar-custom {
+    padding: 10px 14px !important;
+  }
+
+  .navbar-brand {
+    font-size: .84rem;
+  }
+
+  .btn-tema span {
+    display: none;
+  }
+
+  .btn-tema {
+    width: 42px;
+    padding: 0 !important;
+    justify-content: center;
+  }
+
+  .form-wrapper {
+    padding: 24px 12px;
+  }
+
+  .form-card {
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+}

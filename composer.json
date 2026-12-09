@@ -1,0 +1,9 @@
+{
+  "name": "sap-ocosingo/web-administrativa",
+  "description": "Dependencias de correo para la plataforma PHP existente de SAP Ocosingo",
+  "type": "project",
+  "require": {
+    "php": "^8.2",
+    "phpmailer/phpmailer": "^6.10"
+  }
+}

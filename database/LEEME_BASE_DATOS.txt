@@ -1,0 +1,40 @@
+SAP OCOSINGO - BASE DE DATOS LIMPIA
+
+ARCHIVO A USAR:
+agua_sap_ocosingo_limpia.sql
+
+IMPORTANTE:
+Este SQL está diseñado únicamente para una base VACÍA.
+NO elimina ni crea la base. Elígela primero en el panel phpMyAdmin.
+
+PASOS EN ALWAYSDATA:
+1. Crea una base vacía desde el panel MySQL.
+2. Abre phpMyAdmin y selecciona esa base.
+3. En Importar, selecciona `agua_sap_ocosingo_limpia.sql`.
+4. Consulta GUIA_DESPLIEGUE_ALWAYSdata.md.
+
+MÓDULOS QUE CONSERVA:
+- clientes;
+- empleados;
+- usuario administrador web;
+- cuentas de clientes para la app móvil;
+- tokens de la API;
+- contratos/tomas de agua;
+- reportes e historial de reportes;
+- comentarios;
+- asistencia de empleados;
+- avisos;
+- notificaciones y dispositivos push.
+
+MÓDULOS ELIMINADOS:
+- recibos/facturación;
+- deudas/pagos;
+- horarios de abastecimiento.
+
+ADMINISTRADOR INICIAL:
+Por seguridad no se incluye cuenta inicial ni contraseña predeterminada.
+Ejecuta php herramientas/crear_admin.php por SSH.
+
+SEGURIDAD:
+No se eliminaron las relaciones por llaves foráneas, el hash de contraseñas,
+los tokens de API ni el historial de cambios de estado de los reportes.

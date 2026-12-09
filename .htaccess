@@ -1,0 +1,28 @@
+
+# Evitar mostrar el contenido de las carpetas
+Options -Indexes
+
+# Página principal del sitio
+DirectoryIndex index.html index.php
+
+# Motor de reescritura de Apache
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+</IfModule>
+
+# Encabezados de seguridad
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Bloquear archivos sensibles
+<FilesMatch "(?i)(\.bak|\.sql|\.log|\.ini|\.env|\.md|\.txt|\.zip|\.yml|\.yaml|\.lock)$">
+    Require all denied
+</FilesMatch>
+
+# Permitir exclusivamente el archivo robots.txt
+<Files "robots.txt">
+    Require all granted
+</Files>

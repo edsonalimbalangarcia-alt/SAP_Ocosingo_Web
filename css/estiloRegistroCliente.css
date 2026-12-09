@@ -1,0 +1,322 @@
+/*
+ * ARCHIVO: css/estiloRegistroCliente.css
+ * FUNCIÓN: Formulario para registrar clientes.
+ * GUÍA: Lee cada SECCIÓN de arriba hacia abajo. Los selectores identifican
+ * elementos de HTML y las propiedades describen su apariencia.
+ * IMPORTANTE: Se conservó el orden de todas las reglas originales para no
+ * alterar la cascada CSS ni los resultados visuales.
+ */
+
+
+/* ======================================================================
+   SECCIÓN 01 — VARIABLES DE COLOR
+   Paleta compartida de la pantalla de registro.
+   ====================================================================== */
+
+:root {
+  --azul-oscuro: #2C5EAD;
+  --azul-medio: #1591DC;
+  --azul-claro: #4BB8FA;
+  --azul-palido: #C4E2F5;
+  --bg-main: #f4f7fb;
+  --bg-card: #fff;
+  --bg-soft: #f8fbfe;
+  --text-main: #26364a;
+  --text-muted: #5C7C9C;
+  --border: #dce8f3;
+  --danger: #c93f4d;
+  --shadow: 0 18px 45px rgba(44,94,173,.12);
+}
+
+
+/* ======================================================================
+   SECCIÓN 02 — MODO OSCURO
+   Colores y contraste del tema nocturno.
+   ====================================================================== */
+
+body.dark-mode {
+  --bg-main: #0B1320;
+  --bg-card: #121C2D;
+  --bg-soft: #0C1B3F;
+  --text-main: #e6edf5;
+  --text-muted: #8BA2B5;
+  --border: #2D3748;
+  --shadow: 0 18px 45px rgba(0,0,0,.34);
+}
+
+
+/* ======================================================================
+   SECCIÓN 03 — ESTILOS GLOBALES
+   Cajas y comportamiento general del documento.
+   ====================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: "Roboto",Arial,sans-serif;
+  transition: .25s ease;
+  padding: 92px 20px 42px;
+}
+
+
+/* ======================================================================
+   SECCIÓN 04 — DISEÑO GENERAL DEL REGISTRO
+   Contenedor, tarjeta, logotipo y encabezado.
+   ====================================================================== */
+
+.main-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.form-card {
+  width: min(780px,100%);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 32px clamp(22px,5vw,44px);
+  box-shadow: var(--shadow);
+}
+
+.card-header-custom {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 25px;
+}
+
+.logo-small {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.card-header-custom h3 {
+  margin: 0;
+  color: var(--azul-oscuro);
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+
+body.dark-mode .card-header-custom h3 {
+  color: var(--azul-claro);
+}
+
+.card-header-custom p {
+  margin: 7px 0 0;
+  color: var(--text-muted);
+  font-size: .93rem;
+}
+
+
+/* ======================================================================
+   SECCIÓN 05 — CAMPOS DEL FORMULARIO
+   Etiquetas, inputs y selectores.
+   ====================================================================== */
+
+.input-group-custom {
+  margin-bottom: 18px;
+}
+
+.input-group-custom label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--azul-oscuro);
+  font-weight: 650;
+  font-size: .86rem;
+  margin-bottom: 7px;
+}
+
+body.dark-mode .input-group-custom label {
+  color: var(--azul-claro);
+}
+
+.input-group-custom input, .input-group-custom select {
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  color: var(--text-main);
+  padding: 0 14px;
+  outline: none;
+  transition: .2s ease;
+}
+
+.input-group-custom input:focus, .input-group-custom select:focus {
+  border-color: var(--azul-claro);
+  box-shadow: 0 0 0 3px rgba(75,184,250,.14);
+  background: var(--bg-card);
+}
+
+.input-group-custom input:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+
+/* ======================================================================
+   SECCIÓN 06 — BOTONES DEL FORMULARIO
+   Guardar, cancelar y estados al pasar el ratón.
+   ====================================================================== */
+
+.btn-group-custom {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.btn-save, .btn-cancel {
+  min-height: 46px;
+  border-radius: 12px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 650;
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+.btn-save {
+  border: 0;
+  background: var(--azul-oscuro);
+  color: #fff;
+  cursor: pointer;
+}
+
+.btn-save:hover {
+  background: var(--azul-medio);
+  transform: translateY(-1px);
+}
+
+.btn-cancel {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+}
+
+.btn-cancel:hover {
+  color: var(--azul-medio);
+  border-color: var(--azul-claro);
+  text-decoration: none;
+}
+
+
+/* ======================================================================
+   SECCIÓN 07 — ACCESOS PARA REGRESAR Y CAMBIAR TEMA
+   Botones flotantes de navegación.
+   ====================================================================== */
+
+.form-back-fixed, .theme-btn {
+  position: fixed;
+  top: 20px;
+  z-index: 1100;
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  box-shadow: 0 6px 20px rgba(24,64,103,.08);
+  font-weight: 600;
+  font-size: .88rem;
+  transition: .2s ease;
+}
+
+.form-back-fixed {
+  left: 24px;
+}
+
+.theme-btn {
+  right: 24px;
+  cursor: pointer;
+}
+
+.form-back-fixed:hover, .theme-btn:hover {
+  border-color: var(--azul-claro);
+  color: var(--azul-medio);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+
+/* ======================================================================
+   SECCIÓN 08 — VALIDACIÓN Y AVISOS
+   Mensajes para errores y alertas.
+   ====================================================================== */
+
+.alert {
+  border-radius: 12px !important;
+  border: 0;
+}
+
+.error-msg {
+  color: var(--danger) !important;
+}
+
+.input-error {
+  border-color: var(--danger) !important;
+}
+
+.text-danger {
+  color: var(--danger) !important;
+}
+
+
+/* ======================================================================
+   SECCIÓN 09 — DISEÑO RESPONSIVO
+   Cambios en teléfonos y pantallas pequeñas.
+   ====================================================================== */
+
+@media (max-width:650px) {
+  body {
+    padding: 84px 12px 25px;
+  }
+
+  .form-card {
+    padding: 24px 18px;
+    border-radius: 18px;
+  }
+
+  .form-back-fixed span, .theme-btn span {
+    display: none;
+  }
+
+  .form-back-fixed, .theme-btn {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .form-back-fixed {
+    left: 14px;
+  }
+
+  .theme-btn {
+    right: 14px;
+  }
+
+  .btn-group-custom {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .btn-save, .btn-cancel {
+    width: 100%;
+  }
+}

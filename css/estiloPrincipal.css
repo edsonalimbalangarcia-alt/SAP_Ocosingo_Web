@@ -1,0 +1,389 @@
+/*
+ * ARCHIVO: css/estiloPrincipal.css
+ * FUNCIÓN: Secciones y portada de la web principal.
+ * GUÍA: Lee cada SECCIÓN de arriba hacia abajo. Los selectores identifican
+ * elementos de HTML y las propiedades describen su apariencia.
+ * IMPORTANTE: Se conservó el orden de todas las reglas originales para no
+ * alterar la cascada CSS ni los resultados visuales.
+ */
+
+
+/* ======================================================================
+   SECCIÓN 01 — PALETA DE COLORES Y VARIABLES
+   Control central de colores en modo claro.
+   ====================================================================== */
+
+:root {
+  /* Paleta Base Oficial */
+  --azul-oscuro: #2C5EAD;
+  --azul-medio: #1591DC;
+  --azul-claro: #4BB8FA;
+  --azul-palido: #C4E2F5;
+  /* MODO CLARO */
+  --bg-main: #ffffff;
+  /* color del fondo */
+  --text-main: var(--azul-oscuro);
+  --text-heading: var(--azul-oscuro);
+  --text-muted: #5c7c9c;
+  --bg-navbar: #ffffff;
+  /* color del header o nav */
+  --bg-section-light: #ffffff;
+  /* color de quienes somos */
+  --bg-section-dark: var(--azul-medio);
+  --bg-footer: var(--azul-medio);
+  --card-bg: #ffffff;
+  /* color de cartas de mision,vision,contacto */
+  --card-border: var(--azul-palido);
+  --card-shadow: rgba(0, 0, 0, 0.05);
+  --card-shadow-hover: rgba(21, 145, 220, 0.4);
+  --btn-inicio-text: var(--azul-oscuro);
+  --btn-inicio-hover: #f8f9fa;
+  --btn-tema-bg: #f9f1f1;
+  /* color del boton de modo oscuro/claro */
+  --btn-tema-border: #e2e8f0;
+  --link-color: var(--azul-medio);
+}
+
+
+/* ======================================================================
+   SECCIÓN 02 — MODO OSCURO
+   Paleta alternativa cuando se aplica dark-mode.
+   ====================================================================== */
+
+body.dark-mode {
+  /* MODO OSCURO */
+  --bg-main: #0b1320;
+  --text-main: #e2e8f0;
+  --text-muted: #8ba2b5;
+  --bg-navbar: #121c2d;
+  --bg-section-light: #0c1b3f;
+  --bg-section-dark: #040a15;
+  --bg-footer: #02060d;
+  --card-bg: #1e293b;
+  --card-border: #2d3748;
+  --card-shadow: rgba(0, 0, 0, 0.3);
+  --card-shadow-hover: rgba(56, 134, 223, 0.652);
+  --text-heading: var(--azul-claro);
+  --btn-inicio-text: #e2e8f0;
+  --btn-inicio-hover: #1e293b;
+  --btn-tema-bg: #1e293b;
+  --btn-tema-border: #2d3748;
+  --link-color: var(--azul-claro);
+}
+
+
+/* ======================================================================
+   SECCIÓN 03 — ESTILOS GENERALES
+   Fondos, tipografía y parámetros de toda la página.
+   ====================================================================== */
+
+.bg-light {
+  background-color: var(--bg-section-light) !important;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  color: var(--text-main);
+  background-color: var(--bg-main);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+
+/* ======================================================================
+   SECCIÓN 04 — ENCABEZADO Y MENÚ
+   Barra de navegación, logo y botón de cambio de tema.
+   ====================================================================== */
+
+.header {
+  background-color: var(--bg-navbar);
+  width: 100%;
+  z-index: 999;
+  position: sticky;
+  top: 0;
+  transition: all 0.4s ease;
+}
+
+.navbar {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+body.dark-mode .navbar-light .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+.logo-img {
+  max-width: 300px;
+  height: auto;
+  max-height: 95px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.logo-img:hover {
+  transform: scale(1.03);
+}
+
+.btn-tema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  border-radius: 50px;
+  padding: 8px 24px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  background-color: var(--btn-tema-bg);
+  border: 1px solid var(--btn-tema-border);
+  color: var(--text-main);
+  transition: all 0.3s ease;
+}
+
+.btn-tema:hover {
+  background: linear-gradient(135deg, #3d93bf 0%, #29769e 100%);
+  /* degradado de boton de modo oscuro/claro */
+  color: #ffffff !important;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(254, 254, 255, 0.3);
+  border-color: #479bc6;
+}
+
+
+/* ======================================================================
+   SECCIÓN 05 — BOTONES DE ACCESO
+   Botones para inicio, registro e ingreso.
+   ====================================================================== */
+
+.btn-formal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 24px !important;
+  border-radius: 50px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  text-align: center;
+  white-space: nowrap;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+  border: 1px solid transparent;
+}
+
+.btn-inicio, .btn-login, .btn-registro {
+  background: linear-gradient(135deg, rgba(92, 170, 210, 0) 0%, rgba(61, 147, 191, 0) 100%);
+  color: var(--btn-inicio-text) !important;
+  border: 1px solid #479bc6;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.btn-inicio:hover, .btn-login:hover, .btn-registro:hover {
+  background: linear-gradient(135deg, #3d93bf 0%, #29769e 100%);
+  color: #ffffff !important;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(254, 254, 255, 0.3);
+}
+
+
+/* ======================================================================
+   SECCIÓN 06 — PORTADA Y CARRUSEL
+   Imagen principal, texto y animaciones del encabezado.
+   ====================================================================== */
+
+.slider {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.img-animada {
+  height: 80vh;
+  object-fit: cover;
+  filter: brightness(0.75);
+}
+
+.ovarlay_slide_cont {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 60px 50px;
+  border-radius: 16px;
+  color: #ffffff;
+  width: 90%;
+  max-width: 800px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.ovarlay_slide_cont h2 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.ovarlay_slide_cont h4 {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  color: #e6eef3fc;
+  font-weight: 400;
+}
+
+
+/* ======================================================================
+   SECCIÓN 07 — ESPACIADO DE SECCIONES
+   Separación vertical de los bloques.
+   ====================================================================== */
+
+.layout_padding {
+  padding: 90px 0;
+}
+
+.bg-main-dynamic {
+  background-color: var(--bg-main);
+  transition: background-color 0.4s ease;
+}
+
+
+/* ======================================================================
+   SECCIÓN 08 — FONDOS Y TEXTOS DE SECCIONES
+   Áreas claras/oscuras, encabezados y texto.
+   ====================================================================== */
+
+.dynamic-light-section {
+  background-color: var(--bg-section-light);
+  transition: background-color 0.4s ease;
+}
+
+.dynamic-dark-section {
+  background-color: var(--bg-section-dark);
+  transition: background-color 0.4s ease;
+}
+
+.dynamic-dark-section,
+.dynamic-dark-section h2,
+.dynamic-dark-section h4,
+.dynamic-dark-section p,
+.dynamic-dark-section .dynamic-heading,
+.dynamic-dark-section .dynamic-text,
+.dynamic-dark-section .dynamic-text-muted {
+  color: #ffffff !important;
+}
+
+.dynamic-heading {
+  color: var(--text-heading) !important;
+  transition: color 0.4s ease;
+}
+
+.dynamic-text {
+  color: var(--text-main);
+}
+
+.dynamic-text-muted {
+  color: var(--text-muted) !important;
+}
+
+.white_font {
+  color: #ffffff !important;
+}
+
+
+/* ======================================================================
+   SECCIÓN 09 — TARJETAS Y PASOS DE SERVICIO
+   Componentes, iconos y tarjetas informativas.
+   ====================================================================== */
+
+.step-card {
+  padding: 30px 20px;
+  transition: transform 0.3s ease;
+}
+
+.icon-step {
+  max-height: 85px;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.step-card:hover .icon-step {
+  transform: scale(1.15) translateY(-5px);
+}
+
+.dynamic-card {
+  background: var(--card-bg);
+  padding: 40px 20px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.4s ease;
+  height: 100%;
+}
+
+.dynamic-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px var(--card-shadow-hover);
+}
+
+.icon-service {
+  max-height: 80px;
+  margin-bottom: 15px;
+}
+
+.blog_head {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+
+/* ======================================================================
+   SECCIÓN 10 — ENLACES DINÁMICOS
+   Enlaces dentro de las secciones.
+   ====================================================================== */
+
+.dynamic-link {
+  color: var(--link-color);
+  transition: color 0.3s ease;
+}
+
+.dynamic-link:hover {
+  color: var(--azul-claro);
+  text-decoration: none;
+}
+
+
+/* ======================================================================
+   SECCIÓN 11 — PIE DE PÁGINA
+   Información, enlaces y logotipo inferior.
+   ====================================================================== */
+
+.dynamic-footer {
+  background-color: var(--bg-footer) !important;
+  transition: background-color 0.4s ease;
+}
+
+.footer-links li {
+  margin-bottom: 12px;
+}
+
+.footer-links a {
+  color: #d1e5f5;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+  transform: translateX(5px);
+}
+
+.footer_blog_section img.logo-img {
+  max-width: 170px;
+}
+
+.opacity-80 {
+  opacity: 0.8;
+}

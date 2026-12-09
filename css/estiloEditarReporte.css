@@ -1,0 +1,870 @@
+/*
+ * ARCHIVO: css/estiloEditarReporte.css
+ * FUNCIÓN: Formulario para modificar un reporte existente.
+ * GUÍA: Lee cada SECCIÓN de arriba hacia abajo. Los selectores identifican
+ * elementos de HTML y las propiedades describen su apariencia.
+ * IMPORTANTE: Se conservó el orden de todas las reglas originales para no
+ * alterar la cascada CSS ni los resultados visuales.
+ */
+
+
+/* ======================================================================
+   SECCIÓN 01 — COLORES REUTILIZABLES
+   Variables y paleta de la edición.
+   ====================================================================== */
+
+:root {
+  /* Fondos y Textos */
+  --bg-main: #ffffff;
+  --bg-card: #ffffff;
+  --text-main: #2b2b2b;
+  --text-muted: #6c757d;
+  /* Acentos y Títulos */
+  --title-color: #0d47a1;
+  --label-color: #0d47a1;
+  /* Inputs */
+  --input-bg: #f8f9fa;
+  --input-border: #ced4da;
+  --input-text: #495057;
+  /* Botones */
+  --btn-submit-bg: #4BB8FA;
+  --btn-submit-text: #000000;
+  --btn-tema-bg: #ffffff;
+  --btn-tema-text: #244b6b;
+}
+
+
+/* ======================================================================
+   SECCIÓN 02 — MODO OSCURO
+   Colores alternativos.
+   ====================================================================== */
+
+body.dark-mode {
+  --bg-main: linear-gradient(135deg, #0b1320 0%, #153866 100%);
+  --bg-card: #121c2d;
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  --title-color: #ffffff;
+  --label-color: #4BB8FA;
+  --input-bg: #0b1320;
+  --input-border: #1e3a5f;
+  --input-text: #e2e8f0;
+  --btn-submit-bg: #4BB8FA;
+  --btn-submit-text: #000000;
+  --btn-tema-bg: #1e293b;
+  --btn-tema-text: #4BB8FA;
+}
+
+
+/* ======================================================================
+   SECCIÓN 03 — BASE Y FONDO
+   Reglas globales del formulario.
+   ====================================================================== */
+
+body {
+  background: var(--bg-main);
+  background-attachment: fixed;
+  color: var(--text-main);
+  font-family: "Roboto", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  /* Previene scroll en toda la página, forzándolo en la tarjeta */
+}
+
+
+/* ======================================================================
+   SECCIÓN 04 — TARJETA DE EDICIÓN
+   Contenedor y título de la pantalla.
+   ====================================================================== */
+
+.form-card {
+  background-color: var(--bg-card);
+  padding: 40px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 550px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  transition: background-color 0.3s ease;
+  /* Ajustes para evitar que la tarjeta suba o baje */
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.form-header h3 {
+  color: var(--title-color);
+  font-weight: 700;
+  margin-bottom: 5px;
+  transition: color 0.3s ease;
+}
+
+.form-header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  transition: color 0.3s ease;
+}
+
+
+/* ======================================================================
+   SECCIÓN 05 — CAMPOS DEL REPORTE
+   Etiquetas, inputs y estado de escritura.
+   ====================================================================== */
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  color: var(--label-color);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s ease;
+}
+
+.form-control, textarea.form-control {
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  color: var(--input-text);
+  border-radius: 8px;
+  padding: 12px 15px;
+  height: auto;
+  transition: all 0.3s ease;
+  box-shadow: none;
+}
+
+select.form-control {
+  appearance: auto;
+  -webkit-appearance: auto;
+  -moz-appearance: auto;
+}
+
+/* Estados de los inputs */
+
+.form-control:focus {
+  border-color: var(--label-color);
+  box-shadow: 0 0 0 0.2rem rgba(75, 184, 250, 0.25);
+  background-color: var(--input-bg);
+  color: var(--input-text);
+}
+
+.form-control::placeholder {
+  color: #adb5bd;
+  opacity: 0.7;
+}
+
+.form-control[readonly] {
+  background-color: var(--input-border);
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+
+/* Diseño de 2 columnas */
+
+
+/* ======================================================================
+   SECCIÓN 06 — DISTRIBUCIÓN EN COLUMNAS
+   Organización de entradas.
+   ====================================================================== */
+
+.row-custom {
+  display: flex;
+  gap: 15px;
+}
+
+.row-custom .form-group {
+  flex: 1;
+}
+
+/* Botón de Volver (Esquina Superior Izquierda) */
+
+
+/* ======================================================================
+   SECCIÓN 07 — CONTROLES DE NAVEGACIÓN
+   Regresar y cambiar modo.
+   ====================================================================== */
+
+.nav-back-btn {
+  position: fixed;
+  z-index: 1000;
+  top: 20px;
+  left: 20px;
+  /* Lo ancla a la izquierda */
+  background-color: var(--btn-tema-bg);
+  color: var(--title-color);
+  /* Usa el color de acento principal */
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-back-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.9);
+  color: var(--title-color);
+}
+
+/* Botón de Modo Oscuro/Claro (Esquina Superior Derecha) */
+
+.theme-toggle-btn {
+  position: fixed;
+  z-index: 1000;
+  top: 20px;
+  right: 20px;
+  background-color: var(--btn-tema-bg);
+  color: var(--btn-tema-text);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.theme-toggle-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.9);
+}
+
+/* Botones internos del formulario */
+
+
+/* ======================================================================
+   SECCIÓN 08 — BOTONES DE GUARDAR Y CANCELAR
+   Botones principales del formulario.
+   ====================================================================== */
+
+.btn-submit {
+  background-color: var(--btn-submit-bg);
+  color: var(--btn-submit-text);
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  width: 100%;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-submit:hover {
+  filter: brightness(0.9);
+  transform: translateY(-2px);
+}
+
+.btn-cancel {
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s ease;
+}
+
+.btn-cancel:hover {
+  color: var(--label-color);
+  text-decoration: none;
+}
+
+
+/* ======================================================================
+   SECCIÓN 09 — AJUSTES GENERALES DEL DISEÑO
+   Corrección de fondos y ancho de tarjeta.
+   ====================================================================== */
+
+body {
+  overflow: auto;
+  align-items: flex-start;
+}
+
+.report-form-layout {
+  width: 100%;
+  padding: 92px 15px 48px;
+}
+
+.report-form-card {
+  width: min(960px, 100%);
+  max-width: 960px;
+  max-height: none;
+  overflow: visible;
+}
+
+
+/* ======================================================================
+   SECCIÓN 10 — MENSAJES Y VALIDACIÓN
+   Alertas, instrucciones y estados de error.
+   ====================================================================== */
+
+.report-alert {
+  border-radius: 10px;
+}
+
+.section-caption {
+  color: var(--label-color);
+  font-weight: 700;
+  font-size: 1rem;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--input-border);
+}
+
+.section-caption i {
+  color: #1591DC;
+  margin-right: 7px;
+}
+
+.error-msg {
+  color: #ff4d4d;
+  font-size: .84rem;
+  margin-top: 5px;
+  display: none;
+  font-weight: 500;
+}
+
+.input-error {
+  border-color: #ff4d4d !important;
+  box-shadow: 0 0 0 3px rgba(255,77,77,.12) !important;
+}
+
+.info-msg {
+  color: var(--label-color);
+  font-size: .8rem;
+  margin-top: 6px;
+  opacity: .82;
+}
+
+
+/* ======================================================================
+   SECCIÓN 11 — BARRA DEL MAPA Y SUS BOTONES
+   Controles para localizar direcciones.
+   ====================================================================== */
+
+.map-help, .map-status {
+  background: rgba(21,145,220,.08);
+  border: 1px solid rgba(21,145,220,.22);
+  color: var(--label-color);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: .88rem;
+  line-height: 1.5;
+}
+
+.map-status {
+  margin: 12px 0;
+}
+
+.map-toolbar, .form-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-map-action, .btn-map-secondary {
+  border-radius: 28px;
+  padding: 10px 16px;
+  font-weight: 600;
+  border: 1px solid #1591DC;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.btn-map-action {
+  background: #1591DC;
+  color: #fff;
+}
+
+.btn-map-secondary {
+  background: transparent;
+  color: #1591DC;
+}
+
+.btn-map-action:hover:not(:disabled), .btn-map-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(21,145,220,.2);
+}
+
+.btn-map-action:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+
+/* ======================================================================
+   SECCIÓN 12 — MAPA Y COORDENADAS
+   Mapa interactivo y ubicación.
+   ====================================================================== */
+
+.report-map {
+  width: 100%;
+  min-height: 340px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+}
+
+.map-disabled {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--label-color);
+  text-align: center;
+  padding: 25px;
+}
+
+.map-placeholder i {
+  font-size: 2.5rem;
+  color: #1591DC;
+}
+
+.coordinate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+
+/* ======================================================================
+   SECCIÓN 13 — ACCIONES DEL FORMULARIO
+   Botones inferiores.
+   ====================================================================== */
+
+.form-actions {
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.form-actions .btn-cancel, .form-actions .btn-submit {
+  width: auto !important;
+  min-width: 180px;
+  margin: 0 !important;
+}
+
+
+/* ======================================================================
+   SECCIÓN 14 — REGLAS RESPONSIVAS INICIALES
+   Ajustes en dispositivos.
+   ====================================================================== */
+
+@media (max-width: 768px) {
+  .report-form-layout {
+    padding-top: 125px;
+  }
+
+  .coordinate-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .map-toolbar, .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions .btn-cancel,
+  .form-actions .btn-submit,
+  .btn-map-action,
+  .btn-map-secondary {
+    width: 100% !important;
+  }
+
+  .report-map {
+    min-height: 280px;
+  }
+}
+
+
+/* ======================================================================
+   SECCIÓN 15 — AMPLIACIÓN DEL DISEÑO
+   Ajustes del ancho y contenido.
+   ====================================================================== */
+
+.report-form-layout {
+  padding: 100px 20px 56px;
+}
+
+.report-form-card {
+  width: min(980px, 100%);
+  border-radius: 22px;
+  box-shadow: 0 18px 45px rgba(11, 19, 32, .10);
+}
+
+.form-header {
+  margin-bottom: 28px;
+}
+
+.form-header h3 {
+  margin-bottom: 7px;
+  font-weight: 800;
+}
+
+.form-header p {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+
+/* ======================================================================
+   SECCIÓN 16 — BÚSQUEDA DE UBICACIÓN
+   Controles para localizar un domicilio.
+   ====================================================================== */
+
+.location-input-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.btn-location-inline {
+  min-width: 132px;
+  border: 1px solid #1591DC;
+  border-radius: 10px;
+  background: #1591DC;
+  color: #fff;
+  font-weight: 700;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+
+.btn-location-inline:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(21, 145, 220, .20);
+}
+
+.btn-location-inline:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.map-toolbar {
+  margin-bottom: 12px;
+}
+
+.btn-map-action, .btn-map-secondary {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.map-status {
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+}
+
+.map-status-ok {
+  border-color: rgba(40, 167, 69, .38) !important;
+  background: rgba(40, 167, 69, .09) !important;
+}
+
+.map-status-error {
+  border-color: rgba(220, 53, 69, .35) !important;
+  background: rgba(220, 53, 69, .08) !important;
+}
+
+
+/* ======================================================================
+   SECCIÓN 17 — PREVISUALIZACIÓN Y ACCIONES
+   Mapa y botones de formulario.
+   ====================================================================== */
+
+.report-map {
+  min-height: 380px;
+  box-shadow: inset 0 0 0 1px rgba(21, 145, 220, .03);
+}
+
+.map-placeholder strong {
+  color: var(--label-color);
+  font-size: 1rem;
+}
+
+.map-placeholder span {
+  max-width: 520px;
+  line-height: 1.55;
+}
+
+.form-actions {
+  padding-top: 4px;
+  border-top: 1px solid var(--input-border);
+}
+
+.form-actions .btn-cancel, .form-actions .btn-submit {
+  min-height: 44px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ======================================================================
+   SECCIÓN 18 — AJUSTES PARA PANTALLAS PEQUEÑAS
+   Cambios al disminuir el ancho.
+   ====================================================================== */
+
+@media (max-width: 720px) {
+  .report-form-layout {
+    padding: 112px 12px 40px;
+  }
+
+  .location-input-row {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-location-inline {
+    min-height: 44px;
+    width: 100%;
+  }
+
+  .report-map {
+    min-height: 300px;
+  }
+}
+
+/* ===== SAP Ocosingo 2026: mapa Leaflet / dirección legible ===== */
+
+
+/* ======================================================================
+   SECCIÓN 19 — INTEGRACIÓN LEAFLET Y BÚSQUEDA
+   Interfaz del mapa, resultados y estados.
+   ====================================================================== */
+
+.report-map {
+  min-height: 390px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--input-border, #d9e3ee);
+  background: #eaf3f9;
+  position: relative;
+  z-index: 1;
+}
+
+.leaflet-container {
+  font-family: "Roboto", Arial, sans-serif;
+}
+
+.map-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.btn-map-action, .btn-map-secondary, .btn-location-inline {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.btn-map-action {
+  background: #1591DC;
+  color: #fff;
+  padding: 10px 16px;
+}
+
+.btn-map-secondary {
+  background: rgba(21,145,220,.08);
+  color: #1591DC;
+  border-color: rgba(21,145,220,.25);
+  padding: 10px 15px;
+}
+
+.btn-map-action:hover, .btn-map-secondary:hover, .btn-location-inline:hover {
+  transform: translateY(-1px);
+}
+
+.btn-map-action:disabled,
+.btn-map-secondary:disabled,
+.btn-location-inline:disabled {
+  opacity: .55;
+  cursor: wait;
+  transform: none;
+}
+
+.location-input-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.location-input-row .form-control {
+  flex: 1;
+}
+
+.btn-location-inline {
+  background: #1591DC;
+  color: #fff;
+  padding: 0 15px;
+  white-space: nowrap;
+}
+
+.map-status {
+  margin: 10px 0 14px;
+  border-radius: 12px;
+  padding: 11px 13px;
+  background: rgba(21,145,220,.08);
+  color: var(--text-main, #20364d);
+  border: 1px solid rgba(21,145,220,.18);
+  font-size: .9rem;
+}
+
+.map-status-ok {
+  background: rgba(40,167,69,.09);
+  border-color: rgba(40,167,69,.25);
+  color: #237a3b;
+}
+
+.map-status-error {
+  background: rgba(220,53,69,.08);
+  border-color: rgba(220,53,69,.24);
+  color: #a92331;
+}
+
+.map-status-loading {
+  background: rgba(252,163,17,.08);
+  border-color: rgba(252,163,17,.24);
+  color: #8a5a00;
+}
+
+.map-search-results {
+  display: none;
+  margin: 0 0 14px;
+  border: 1px solid var(--input-border, #d9e3ee);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--card-bg, #fff);
+}
+
+.map-search-results.is-visible {
+  display: block;
+}
+
+.map-search-result {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 0;
+  border-bottom: 1px solid var(--input-border, #e2e8f0);
+  background: transparent;
+  color: var(--text-main, #20364d);
+  padding: 12px 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.map-search-result:last-child {
+  border-bottom: 0;
+}
+
+.map-search-result:hover {
+  background: rgba(21,145,220,.08);
+}
+
+.map-search-result i {
+  color: #1591DC;
+  margin-top: 4px;
+}
+
+.map-provider-note {
+  margin-top: 8px;
+  color: var(--text-muted, #5C7C9C);
+  font-size: .78rem;
+}
+
+.map-provider-note a {
+  color: #1591DC;
+}
+
+.reference-helper {
+  color: var(--text-muted, #5C7C9C);
+  font-size: .82rem;
+  margin-top: 6px;
+}
+
+
+/* ======================================================================
+   SECCIÓN 20 — MENSAJES DEL MAPA EN MODO OSCURO
+   Éxito, error y carga nocturnos.
+   ====================================================================== */
+
+body.dark-mode .map-status-ok {
+  color: #75b798;
+}
+
+body.dark-mode .map-status-error {
+  color: #ea868f;
+}
+
+body.dark-mode .map-status-loading {
+  color: #ffd27a;
+}
+
+
+/* ======================================================================
+   SECCIÓN 21 — RESPONSIVO FINAL
+   Adaptación de los elementos del mapa.
+   ====================================================================== */
+
+@media (max-width: 700px) {
+  .location-input-row {
+    flex-direction: column;
+  }
+
+  .btn-location-inline {
+    min-height: 44px;
+  }
+
+  .map-toolbar > * {
+    flex: 1 1 100%;
+  }
+
+  .report-map {
+    min-height: 330px;
+  }
+}

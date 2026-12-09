@@ -1,0 +1,1152 @@
+/*
+ * ARCHIVO: css/inicioPublico.css
+ * FUNCIÓN: Sitio de presentación pública e información.
+ * GUÍA: Lee cada SECCIÓN de arriba hacia abajo. Los selectores identifican
+ * elementos de HTML y las propiedades describen su apariencia.
+ * IMPORTANTE: Se conservó el orden de todas las reglas originales para no
+ * alterar la cascada CSS ni los resultados visuales.
+ */
+
+
+/* ======================================================================
+   SECCIÓN 01 — PALETA DE COLORES DEL SITIO
+   Variables visuales del sitio público.
+   ====================================================================== */
+
+:root {
+  --public-surface: #fff;
+  --public-surface-2: #f4f9fd;
+  --public-text: #18314c;
+  --public-muted: #657d94;
+  --public-border: #dceaf3;
+  --public-shadow: 0 18px 50px rgba(35,82,126,.09);
+}
+
+
+/* ======================================================================
+   SECCIÓN 02 — MODO OSCURO
+   Colores y contrastes nocturnos.
+   ====================================================================== */
+
+body.dark-mode {
+  --public-surface: #121C2D;
+  --public-surface-2: #0B1320;
+  --public-text: #edf6ff;
+  --public-muted: #8BA2B5;
+  --public-border: #2D3748;
+  --public-shadow: 0 18px 50px rgba(0,0,0,.25);
+}
+
+
+/* ======================================================================
+   SECCIÓN 03 — ENCABEZADO Y NAVEGACIÓN
+   Menú, logotipo y acciones superiores.
+   ====================================================================== */
+
+.public-header {
+  border-bottom: 1px solid var(--public-border);
+  box-shadow: 0 5px 20px rgba(20,60,100,.05);
+}
+
+.public-nav-wrap {
+  padding-left: 4vw;
+  padding-right: 4vw;
+}
+
+.public-logo {
+  max-width: 175px !important;
+}
+
+.public-nav-links {
+  gap: 3px;
+}
+
+.public-nav-links .nav-link {
+  color: var(--public-text) !important;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 9px 12px !important;
+}
+
+.public-nav-links .nav-link:hover {
+  background: var(--public-surface-2);
+  color: var(--azul-medio) !important;
+}
+
+.public-login {
+  border: 1px solid var(--azul-medio) !important;
+}
+
+.public-theme {
+  border: 1px solid var(--public-border);
+  background: var(--public-surface-2);
+  color: var(--public-text);
+  border-radius: 999px;
+  padding: 9px 13px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+
+
+/* ======================================================================
+   SECCIÓN 04 — PORTADA PRINCIPAL
+   Imagen de fondo, textos e introducción.
+   ====================================================================== */
+
+.public-hero {
+  height: min(720px,78vh);
+  min-height: 580px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-media, .hero-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  background: linear-gradient(90deg,rgba(4,23,55,.93) 0%,rgba(11,54,95,.78) 48%,rgba(5,24,46,.25) 100%);
+}
+
+.public-hero-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  margin-left: 6vw;
+  max-width: 860px;
+}
+
+.public-hero h1 {
+  font-size: clamp(2.6rem,5vw,5rem);
+  line-height: 1.02;
+  font-weight: 800;
+  margin: 12px 0 18px;
+  letter-spacing: -.03em;
+}
+
+.public-hero p {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  max-width: 760px;
+  color: #deefff;
+}
+
+.public-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: .78rem;
+  font-weight: 800;
+  color: #4BB8FA;
+}
+
+
+/* ======================================================================
+   SECCIÓN 05 — BOTONES DE PORTADA
+   Acciones rápidas para entrar o informarse.
+   ====================================================================== */
+
+.hero-actions-public {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.public-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-weight: 700;
+  text-decoration: none !important;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.public-btn.primary {
+  background: #1591DC;
+  color: white;
+}
+
+.public-btn.primary:hover {
+  background: #117cc0;
+  color: white;
+  transform: translateY(-1px);
+}
+
+.public-btn.secondary {
+  border-color: rgba(255,255,255,.55);
+  color: white;
+  background: rgba(255,255,255,.08);
+}
+
+.hero-chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.hero-chips span {
+  font-size: .9rem;
+  padding: 8px 11px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.25);
+  border: 1px solid rgba(255,255,255,.18);
+}
+
+
+/* ======================================================================
+   SECCIÓN 06 — ESTRUCTURA DE SECCIONES
+   Contenedores, fondos y encabezados de página.
+   ====================================================================== */
+
+.public-section {
+  padding: 86px 0;
+  background: var(--public-surface);
+  color: var(--public-text);
+  scroll-margin-top: 80px;
+}
+
+.public-soft-section {
+  background: var(--public-surface-2);
+}
+
+.public-dark-section {
+  background: #071a34;
+  color: white;
+}
+
+.public-container {
+  width: min(1500px,92vw);
+}
+
+.public-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 32px;
+}
+
+.public-section-heading h2 {
+  font-size: clamp(2rem,3vw,3rem);
+  font-weight: 800;
+  margin: 7px 0 0;
+  color: var(--text-heading);
+}
+
+.public-section-heading>p {
+  max-width: 580px;
+  color: var(--public-muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.light-heading h2, .light-heading>p {
+  color: white !important;
+}
+
+
+/* ======================================================================
+   SECCIÓN 07 — INFORMACIÓN DEL SISTEMA
+   Cuadros que explican el funcionamiento.
+   ====================================================================== */
+
+.system-info-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 18px;
+}
+
+.system-info-card {
+  position: relative;
+  background: var(--public-surface-2);
+  border: 1px solid var(--public-border);
+  border-radius: 22px;
+  padding: 30px;
+  min-height: 270px;
+}
+
+.system-info-card>i {
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+  background: #dff3ff;
+  color: #1591DC;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+}
+
+.system-info-card h3 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin: 20px 0 10px;
+  color: var(--text-heading);
+}
+
+.system-info-card p {
+  line-height: 1.65;
+  color: var(--public-muted);
+}
+
+.info-order {
+  position: absolute;
+  right: 22px;
+  top: 17px;
+  font-size: 1.65rem;
+  font-weight: 900;
+  color: rgba(21,145,220,.22);
+  letter-spacing: .08em;
+}
+
+
+/* ======================================================================
+   SECCIÓN 08 — ORGANIZACIÓN Y OBJETIVOS
+   Tarjetas de información institucional.
+   ====================================================================== */
+
+.organization-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.organization-card {
+  background: var(--public-surface);
+  border: 1px solid var(--public-border);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: var(--public-shadow);
+}
+
+.organization-card.featured {
+  background: linear-gradient(145deg,#eff9ff,var(--public-surface));
+  border-color: #bfe4fa;
+}
+
+.dark-mode .organization-card.featured {
+  background: linear-gradient(145deg,#102746,var(--public-surface));
+}
+
+.org-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 16px;
+  background: #e0f3ff;
+  color: #1591DC;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+}
+
+.organization-card h3 {
+  font-weight: 800;
+  margin: 18px 0 10px;
+  color: var(--text-heading);
+}
+
+.organization-card p, .organization-card li {
+  color: var(--public-muted);
+  line-height: 1.65;
+}
+
+.organization-card ul {
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+
+
+/* ======================================================================
+   SECCIÓN 09 — ETAPAS DEL PROCESO
+   Tarjetas con pasos del servicio.
+   ====================================================================== */
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 16px;
+}
+
+.process-grid article {
+  position: relative;
+  border: 1px solid rgba(255,255,255,.13);
+  background: rgba(255,255,255,.06);
+  border-radius: 22px;
+  padding: 28px;
+  min-height: 250px;
+}
+
+.process-grid article>span {
+  position: absolute;
+  right: 20px;
+  top: 14px;
+  font-size: 2rem;
+  font-weight: 900;
+  color: rgba(255,255,255,.16);
+}
+
+.process-grid i {
+  font-size: 1.6rem;
+  color: #4BB8FA;
+  margin-bottom: 24px;
+}
+
+.process-grid h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.process-grid p {
+  color: #c5d7e8;
+  line-height: 1.65;
+}
+
+
+/* ======================================================================
+   SECCIÓN 10 — CARACTERÍSTICAS DEL SERVICIO
+   Cuadros descriptivos.
+   ====================================================================== */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+
+.feature-grid article {
+  border: 1px solid var(--public-border);
+  border-radius: 20px;
+  padding: 24px;
+  background: var(--public-surface-2);
+}
+
+.feature-grid i {
+  color: #1591DC;
+  font-size: 1.35rem;
+}
+
+.feature-grid h3 {
+  margin: 14px 0 8px;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--text-heading);
+}
+
+.feature-grid p {
+  margin: 0;
+  color: var(--public-muted);
+  line-height: 1.6;
+}
+
+
+/* ======================================================================
+   SECCIÓN 11 — EQUIPO Y PERSONAL
+   Tarjetas de integrantes.
+   ====================================================================== */
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 16px;
+}
+
+.team-card {
+  overflow: hidden;
+  border: 1px solid var(--public-border);
+  border-radius: 22px;
+  background: var(--public-surface);
+  box-shadow: var(--public-shadow);
+}
+
+.team-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.team-card div {
+  padding: 18px;
+}
+
+.team-card strong {
+  display: block;
+  color: var(--public-text);
+  font-size: 1rem;
+}
+
+.team-card span {
+  color: var(--public-muted);
+  font-size: .9rem;
+}
+
+
+/* ======================================================================
+   SECCIÓN 12 — DATOS DE CONTACTO
+   Encabezado, medios y direcciones.
+   ====================================================================== */
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.contact-copy h2 {
+  font-size: clamp(2rem,3vw,3rem);
+  font-weight: 800;
+  color: var(--text-heading);
+  margin: 8px 0 14px;
+}
+
+.contact-copy>p {
+  color: var(--public-muted);
+  line-height: 1.7;
+}
+
+.contact-points {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.contact-points>div {
+  display: flex;
+  gap: 14px;
+  border: 1px solid var(--public-border);
+  border-radius: 16px;
+  padding: 15px;
+  background: var(--public-surface-2);
+}
+
+.contact-points i {
+  color: #1591DC;
+  margin-top: 4px;
+}
+
+.contact-points span {
+  display: flex;
+  flex-direction: column;
+  color: var(--public-muted);
+  font-size: .9rem;
+}
+
+.contact-points strong {
+  color: var(--public-text);
+  margin-bottom: 2px;
+}
+
+
+/* ======================================================================
+   SECCIÓN 13 — FORMULARIO DE CONTACTO
+   Campos y botón de envío.
+   ====================================================================== */
+
+.public-form-card {
+  background: var(--public-surface-2);
+  border: 1px solid var(--public-border);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: var(--public-shadow);
+}
+
+.public-form-card h3 {
+  font-weight: 800;
+  color: var(--text-heading);
+  margin-bottom: 20px;
+}
+
+.public-form-card label {
+  font-weight: 700;
+  color: var(--public-text);
+}
+
+.public-form-card .form-control {
+  background: var(--public-surface);
+  border: 1px solid var(--public-border);
+  color: var(--public-text);
+  border-radius: 12px;
+  padding: 12px;
+  height: auto;
+}
+
+.public-form-card textarea.form-control {
+  min-height: 140px;
+}
+
+.counter {
+  text-align: right;
+  color: var(--public-muted);
+  font-size: .8rem;
+  margin-top: 5px;
+}
+
+.submit-public {
+  width: 100%;
+  border: none;
+}
+
+
+/* ======================================================================
+   SECCIÓN 14 — PIE DE PÁGINA
+   Logo y enlaces finales.
+   ====================================================================== */
+
+.public-footer {
+  background: #030b16;
+  color: #d9e9f8;
+  padding-top: 50px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+}
+
+.footer-logo {
+  width: 180px;
+  max-height: 70px;
+  object-fit: contain;
+}
+
+.footer-grid p {
+  max-width: 480px;
+  color: #92abc0;
+  line-height: 1.6;
+}
+
+.footer-grid>div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-grid strong {
+  color: white;
+}
+
+.footer-grid a, .footer-grid span {
+  color: #9bb3c7;
+  text-decoration: none;
+}
+
+.footer-grid a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #1b2a39;
+  margin-top: 35px;
+  padding: 18px;
+  color: #7e96aa;
+}
+
+
+/* ======================================================================
+   SECCIÓN 15 — ADAPTACIÓN INICIAL A DISPOSITIVOS
+   Reglas responsivas del sitio público.
+   ====================================================================== */
+
+@media (max-width:1100px) {
+  .system-info-grid, .process-grid, .team-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .feature-grid, .organization-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .public-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width:760px) {
+  .public-nav-wrap {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .public-hero {
+    min-height: 620px;
+    height: auto;
+    padding: 80px 0;
+  }
+
+  .public-hero-content {
+    margin-left: auto;
+  }
+
+  .public-hero h1 {
+    font-size: 2.7rem;
+  }
+
+  .hero-overlay {
+    background: rgba(4,23,55,.86);
+  }
+
+  .public-section {
+    padding: 62px 0;
+  }
+
+  .system-info-grid,
+  .organization-grid,
+  .process-grid,
+  .feature-grid,
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-card {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    align-items: center;
+  }
+
+  .team-card img {
+    height: 120px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions-public .public-btn {
+    width: 100%;
+  }
+
+  .public-theme {
+    margin-top: 8px;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .public-login {
+    text-align: center;
+  }
+
+  .system-info-card {
+    min-height: 0;
+  }
+}
+
+
+/* ======================================================================
+   SECCIÓN 16 — PORTADA EQUILIBRADA
+   Distribución de información y accesos visibles.
+   ====================================================================== */
+
+.public-hero-balanced {
+  min-height: 650px;
+  height: auto;
+  padding: 78px 0;
+}
+
+.hero-content-balanced {
+  display: grid;
+  grid-template-columns: minmax(0,1.25fr) minmax(330px,.75fr);
+  gap: 42px;
+  align-items: center;
+  margin-left: auto !important;
+  max-width: none !important;
+}
+
+.hero-copy-column {
+  max-width: 820px;
+}
+
+.hero-orientation-card {
+  background: rgba(8,28,54,.82);
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 22px;
+  padding: 26px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 50px rgba(0,0,0,.22);
+}
+
+.hero-orientation-card h2 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  margin: 8px 0 18px;
+  color: #fff;
+}
+
+.hero-orientation-card>a {
+  display: grid;
+  grid-template-columns: 42px minmax(0,1fr) 18px;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.hero-orientation-card>a:last-child {
+  border-bottom: 0;
+}
+
+.hero-orientation-card>a>i:first-child {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(75,184,250,.14);
+  display: grid;
+  place-items: center;
+  color: #4BB8FA;
+}
+
+.hero-orientation-card>a>i:last-child {
+  color: #7fcfff;
+  font-size: .8rem;
+}
+
+.hero-orientation-card span {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-orientation-card strong {
+  font-size: .94rem;
+}
+
+.hero-orientation-card small {
+  color: #bcd0e2;
+  margin-top: 3px;
+  line-height: 1.45;
+}
+
+.hero-orientation-card>a:hover strong {
+  color: #7fd4ff;
+}
+
+
+/* ======================================================================
+   SECCIÓN 17 — BANDA DE ORIENTACIÓN
+   Guía breve y tarjetas de indicaciones.
+   ====================================================================== */
+
+.orientation-strip {
+  background: var(--public-surface);
+  border-bottom: 1px solid var(--public-border);
+  color: var(--public-text);
+}
+
+.orientation-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.orientation-strip-grid>div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 20px;
+  border-right: 1px solid var(--public-border);
+}
+
+.orientation-strip-grid>div:first-child {
+  padding-left: 0;
+}
+
+.orientation-strip-grid>div:last-child {
+  border-right: 0;
+}
+
+.orientation-strip-grid i {
+  color: #1591DC;
+  font-size: 1.15rem;
+}
+
+.orientation-strip-grid span {
+  display: flex;
+  flex-direction: column;
+  color: var(--public-muted);
+  font-size: .79rem;
+}
+
+.orientation-strip-grid strong {
+  color: var(--public-text);
+  font-size: .88rem;
+  margin-bottom: 1px;
+}
+
+
+/* ======================================================================
+   SECCIÓN 18 — MENSAJES DE CARGA Y CONTENIDO
+   Avisos cuando se solicitan datos.
+   ====================================================================== */
+
+.balanced-four-grid .system-info-card {
+  min-height: 250px;
+}
+
+.public-loading, .public-empty {
+  min-height: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--public-muted);
+  text-align: center;
+}
+
+.public-empty {
+  flex-direction: column;
+  padding: 24px;
+}
+
+.public-empty i {
+  font-size: 1.7rem;
+  color: #1591DC;
+}
+
+.public-empty strong {
+  color: var(--public-text);
+}
+
+.public-empty span {
+  max-width: 520px;
+  font-size: .86rem;
+}
+
+
+/* ======================================================================
+   SECCIÓN 19 — AVISOS PÚBLICOS
+   Tarjetas para comunicados del organismo.
+   ====================================================================== */
+
+.notice-public-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 16px;
+}
+
+.notice-public-card {
+  display: flex;
+  gap: 15px;
+  border: 1px solid var(--public-border);
+  background: var(--public-surface-2);
+  border-radius: 18px;
+  padding: 21px;
+}
+
+.notice-icon {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: rgba(21,145,220,.10);
+  color: #1591DC;
+}
+
+.notice-public-card span {
+  font-size: .72rem;
+  font-weight: 800;
+  color: #1591DC;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.notice-public-card h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  margin: 5px 0 7px;
+  color: var(--public-text);
+}
+
+.notice-public-card p {
+  font-size: .86rem;
+  line-height: 1.55;
+  color: var(--public-muted);
+  margin: 0;
+}
+
+.notice-public-card.notice-urgente .notice-icon, .notice-public-card.notice-corte .notice-icon {
+  color: #dc3545;
+  background: rgba(220,53,69,.09);
+}
+
+.notice-public-card.notice-mantenimiento .notice-icon {
+  color: #d98b12;
+  background: rgba(217,139,18,.10);
+}
+
+.notice-empty {
+  grid-column: 1/-1;
+  border: 1px dashed var(--public-border);
+  border-radius: 18px;
+  background: var(--public-surface-2);
+}
+
+
+/* ======================================================================
+   SECCIÓN 20 — ADAPTACIÓN DE LOS AVISOS
+   Ajustes móviles de los componentes.
+   ====================================================================== */
+
+@media (max-width:1100px) {
+  .hero-content-balanced, .service-live-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-orientation-card {
+    max-width: 760px;
+  }
+
+  .orientation-strip-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .orientation-strip-grid>div:nth-child(2) {
+    border-right: 0;
+  }
+
+  .orientation-strip-grid>div:nth-child(-n/**/+2) {
+    border-bottom: 1px solid var(--public-border);
+  }
+
+  .notice-public-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width:760px) {
+  .public-hero-balanced {
+    padding: 60px 0;
+  }
+
+  .hero-content-balanced {
+    gap: 24px;
+  }
+
+  .hero-orientation-card {
+    padding: 20px;
+  }
+
+  .orientation-strip-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .orientation-strip-grid>div {
+    border-right: 0;
+    border-bottom: 1px solid var(--public-border) !important;
+    padding: 12px 0;
+  }
+
+  .orientation-strip-grid>div:last-child {
+    border-bottom: 0 !important;
+  }
+
+  .notice-public-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ======================================================================
+   SECCIÓN 21 — CONTRASTE DE SECCIONES OSCURAS
+   Legibilidad de textos sobre fondos oscuros.
+   ====================================================================== */
+
+.public-dark-section {
+  background: var(--public-surface-2) !important;
+  color: var(--public-text) !important;
+  border-top: 1px solid var(--public-border);
+  border-bottom: 1px solid var(--public-border);
+}
+
+.public-dark-section .light-heading h2 {
+  color: var(--text-heading) !important;
+}
+
+.public-dark-section .light-heading>p {
+  color: var(--public-muted) !important;
+}
+
+.public-dark-section .process-grid article {
+  background: var(--public-surface) !important;
+  border: 1px solid var(--public-border) !important;
+  box-shadow: var(--public-shadow);
+}
+
+.public-dark-section .process-grid article>span {
+  color: rgba(21,145,220,.20) !important;
+}
+
+.public-dark-section .process-grid h3 {
+  color: var(--public-text) !important;
+}
+
+.public-dark-section .process-grid p {
+  color: var(--public-muted) !important;
+}
+
+.public-dark-section .process-grid i {
+  color: #1591DC !important;
+}
+
+
+/* ======================================================================
+   SECCIÓN 22 — CONTRASTE NOCTURNO FINAL
+   Reglas específicas para modo oscuro.
+   ====================================================================== */
+
+body.dark-mode .public-dark-section {
+  background: #071a34 !important;
+  color: #fff !important;
+  border-color: #183552;
+}
+
+body.dark-mode .public-dark-section .light-heading h2,
+body.dark-mode .public-dark-section .light-heading>p {
+  color: #fff !important;
+}
+
+body.dark-mode .public-dark-section .process-grid article {
+  background: rgba(255,255,255,.06) !important;
+  border-color: rgba(255,255,255,.13) !important;
+  box-shadow: none;
+}
+
+body.dark-mode .public-dark-section .process-grid article>span {
+  color: rgba(255,255,255,.16) !important;
+}
+
+body.dark-mode .public-dark-section .process-grid h3 {
+  color: #fff !important;
+}
+
+body.dark-mode .public-dark-section .process-grid p {
+  color: #c5d7e8 !important;
+}
+
+body.dark-mode .public-dark-section .process-grid i {
+  color: #4BB8FA !important;
+}

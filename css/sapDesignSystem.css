@@ -1,0 +1,1254 @@
+/*
+ * ARCHIVO: css/sapDesignSystem.css
+ * FUNCIÓN: Colores y elementos reutilizados en todas las páginas.
+ * GUÍA: Lee cada SECCIÓN de arriba hacia abajo. Los selectores identifican
+ * elementos de HTML y las propiedades describen su apariencia.
+ * IMPORTANTE: Se conservó el orden de todas las reglas originales para no
+ * alterar la cascada CSS ni los resultados visuales.
+ */
+
+/* SAP Ocosingo - sistema visual compartido 2026
+   Mantiene la misma identidad en sitio público, login y módulos administrativos. */
+
+
+/* ======================================================================
+   SECCIÓN 01 — VARIABLES GLOBALES DE IDENTIDAD
+   Colores y medidas compartidas en todos los módulos.
+   ====================================================================== */
+
+:root {
+  --sap-blue-900: #2C5EAD;
+  --sap-blue-700: #1591DC;
+  --sap-blue-500: #4BB8FA;
+  --sap-blue-100: #C4E2F5;
+  --sap-bg: #ffffff;
+  --sap-surface: #ffffff;
+  --sap-soft: #f5f9fc;
+  --sap-text: #17324d;
+  --sap-muted: #5C7C9C;
+  --sap-border: #d9e8f2;
+  --sap-shadow: 0 8px 24px rgba(26,68,109,.08);
+  --sap-shadow-hover: 0 14px 32px rgba(21,145,220,.17);
+  --sap-danger: #dc3545;
+  --sap-success: #2d9b61;
+  --sap-warning: #d98b12;
+  --sap-radius: 18px;
+}
+
+
+/* ======================================================================
+   SECCIÓN 02 — TEMA OSCURO GLOBAL
+   Variables nocturnas para todo el sistema.
+   ====================================================================== */
+
+body.dark-mode {
+  --sap-bg: #0B1320;
+  --sap-surface: #121C2D;
+  --sap-soft: #1E293B;
+  --sap-text: #e8f1fa;
+  --sap-muted: #8BA2B5;
+  --sap-border: #2D3748;
+  --sap-shadow: 0 8px 26px rgba(0,0,0,.22);
+  --sap-shadow-hover: 0 14px 34px rgba(0,0,0,.32);
+}
+
+
+/* ======================================================================
+   SECCIÓN 03 — CONFIGURACIÓN GLOBAL
+   Scroll y fondo del documento.
+   ====================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--sap-bg);
+  color: var(--sap-text);
+}
+
+/* Botones: patrón único del panel */
+
+
+/* ======================================================================
+   SECCIÓN 04 — BOTONES COMPARTIDOS
+   Tamaño y diseño coherente de botones entre páginas.
+   ====================================================================== */
+
+.sap-btn,
+.public-btn,
+.admin-primary-action,
+.admin-secondary-action,
+.action-btn,
+.topbar-btn,
+.btn-dashboard,
+.btn-login,
+.btn-inicio,
+.btn-registro,
+.btn-submit,
+.theme-toggle-btn,
+.btn-back {
+  min-height: 42px;
+  padding: 10px 17px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: .9rem;
+  font-weight: 700 !important;
+  line-height: 1.1;
+  text-decoration: none !important;
+  transition: transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease;
+  box-shadow: none;
+}
+
+.sap-btn:hover,
+.public-btn:hover,
+.admin-primary-action:hover,
+.admin-secondary-action:hover,
+.action-btn:hover,
+.topbar-btn:hover,
+.btn-dashboard:hover,
+.btn-submit:hover,
+.theme-toggle-btn:hover,
+.btn-back:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(21,145,220,.18);
+  text-decoration: none !important;
+}
+
+.sap-btn-primary,
+.public-btn.primary,
+.admin-primary-action,
+.action-btn.primary,
+.btn-submit {
+  background: var(--sap-blue-700) !important;
+  border: 1px solid var(--sap-blue-700) !important;
+  color: #fff !important;
+}
+
+.sap-btn-primary:hover,
+.public-btn.primary:hover,
+.admin-primary-action:hover,
+.action-btn.primary:hover,
+.btn-submit:hover {
+  background: #117fc1 !important;
+  border-color: #117fc1 !important;
+  color: #fff !important;
+}
+
+.sap-btn-outline,
+.public-btn.secondary,
+.admin-secondary-action,
+.action-btn.secondary,
+.action-btn.ghost,
+.public-login,
+.topbar-btn,
+.theme-toggle-btn,
+.btn-back {
+  background: var(--sap-surface) !important;
+  border: 1px solid var(--sap-blue-700) !important;
+  color: var(--sap-blue-700) !important;
+}
+
+.sap-btn-outline:hover,
+.public-btn.secondary:hover,
+.admin-secondary-action:hover,
+.action-btn.secondary:hover,
+.action-btn.ghost:hover,
+.public-login:hover,
+.topbar-btn:hover,
+.theme-toggle-btn:hover,
+.btn-back:hover {
+  background: var(--sap-blue-700) !important;
+  color: #fff !important;
+  border-color: var(--sap-blue-700) !important;
+}
+
+.sap-btn-danger {
+  background: transparent !important;
+  border: 1px solid rgba(220,53,69,.45) !important;
+  color: var(--sap-danger) !important;
+}
+
+.sap-btn-danger:hover {
+  background: var(--sap-danger) !important;
+  color: #fff !important;
+}
+
+/* Superficies compartidas */
+
+
+/* ======================================================================
+   SECCIÓN 05 — TARJETAS COMPARTIDAS
+   Sombras, bordes y superficies comunes.
+   ====================================================================== */
+
+.sap-card,
+.system-info-card,
+.organization-card,
+.feature-grid article,
+.public-form-card,
+.admin-metric-card,
+.admin-panel-card,
+.recent-reports-card,
+.toolbar-card,
+.data-card,
+.stat-card,
+.comment-card {
+  background: var(--sap-surface) !important;
+  border-color: var(--sap-border) !important;
+  box-shadow: var(--sap-shadow) !important;
+}
+
+.sap-card {
+  border: 1px solid var(--sap-border);
+  border-radius: var(--sap-radius);
+  padding: 22px;
+}
+
+.sap-card:hover, .system-info-card:hover, .feature-grid article:hover {
+  box-shadow: var(--sap-shadow-hover) !important;
+}
+
+/* Encabezados coherentes */
+
+
+/* ======================================================================
+   SECCIÓN 06 — CABECERAS Y NAVEGACIÓN
+   Estilos de encabezados públicos y administrativos.
+   ====================================================================== */
+
+.public-header, .admin-header, .admin-topbar, .login-header {
+  background: var(--sap-surface) !important;
+  border-bottom: 1px solid var(--sap-border) !important;
+  box-shadow: 0 4px 18px rgba(15,45,78,.05) !important;
+}
+
+.public-header .navbar, .admin-header .navbar {
+  min-height: 82px;
+}
+
+.public-nav-wrap, .admin-header .container-fluid {
+  width: min(1480px,calc(100% - 34px));
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+.public-nav-links .nav-link, .admin-nav-links .nav-link {
+  border-radius: 999px !important;
+  font-weight: 650 !important;
+}
+
+.public-nav-links .nav-link:not(.public-login), .admin-nav-links .nav-link {
+  color: var(--sap-text) !important;
+}
+
+.public-nav-links .nav-link:not(.public-login):hover, .admin-nav-links .nav-link:hover {
+  background: var(--sap-soft) !important;
+  color: var(--sap-blue-700) !important;
+}
+
+/* Formularios */
+
+
+/* ======================================================================
+   SECCIÓN 07 — CAMPOS DE FORMULARIOS
+   Inputs compartidos y enfoque.
+   ====================================================================== */
+
+.sap-field,
+.public-form-card .form-control,
+.input-group-custom input,
+.toolbar-card input,
+.toolbar-card select {
+  border: 1px solid var(--sap-border) !important;
+  background: var(--sap-surface) !important;
+  color: var(--sap-text) !important;
+  border-radius: 12px !important;
+  min-height: 44px;
+}
+
+.sap-field:focus,
+.public-form-card .form-control:focus,
+.input-group-custom input:focus,
+.toolbar-card input:focus,
+.toolbar-card select:focus {
+  border-color: var(--sap-blue-700) !important;
+  box-shadow: 0 0 0 4px rgba(21,145,220,.12) !important;
+  outline: none;
+}
+
+/* Barras informativas y etiquetas */
+
+
+/* ======================================================================
+   SECCIÓN 08 — ETIQUETAS Y ELEMENTOS INFORMATIVOS
+   Chips y textos auxiliares.
+   ====================================================================== */
+
+.sap-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: var(--sap-soft);
+  border: 1px solid var(--sap-border);
+  color: var(--sap-muted);
+  font-size: .78rem;
+  font-weight: 650;
+}
+
+.sap-chip i {
+  color: var(--sap-blue-700);
+}
+
+.sap-eyebrow, .public-eyebrow, .admin-eyebrow, .eyebrow {
+  color: var(--sap-blue-700) !important;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-size: .76rem;
+  font-weight: 800;
+}
+
+/* Footer */
+
+
+/* ======================================================================
+   SECCIÓN 09 — FOOTER Y ACCESIBILIDAD
+   Pie de página y navegación mediante teclado.
+   ====================================================================== */
+
+.public-footer, .admin-footer {
+  background: #06111f !important;
+  color: #d9e9f8 !important;
+}
+
+/* Accesibilidad */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(75,184,250,.5) !important;
+  outline-offset: 2px;
+}
+
+
+/* ======================================================================
+   SECCIÓN 10 — AJUSTES MÓVILES DEL SISTEMA COMÚN
+   Adaptación básica del sistema de diseño.
+   ====================================================================== */
+
+@media (max-width:992px) {
+  .public-nav-wrap, .admin-header .container-fluid {
+    width: min(100% - 24px,1480px);
+  }
+}
+
+@media (max-width:576px) {
+  .sap-btn,
+  .public-btn,
+  .admin-primary-action,
+  .admin-secondary-action,
+  .action-btn {
+    min-height: 44px;
+  }
+
+  .public-nav-wrap {
+    width: min(100% - 20px,1480px);
+  }
+}
+
+/* Formularios operativos reutilizables */
+
+
+/* ======================================================================
+   SECCIÓN 11 — FORMULARIOS DE OPERACIÓN
+   Composición para tareas del administrador.
+   ====================================================================== */
+
+.operation-form-card {
+  margin-bottom: 20px;
+}
+
+.operation-form-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 14px;
+  align-items: end;
+}
+
+.operation-form-grid>label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  color: var(--sap-text);
+  font-size: .84rem;
+  font-weight: 700;
+}
+
+.operation-form-grid .wide-field {
+  grid-column: 1/-1;
+}
+
+.operation-form-grid textarea.sap-field {
+  padding: 11px 13px;
+  resize: vertical;
+}
+
+.form-submit-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+
+/* ======================================================================
+   SECCIÓN 12 — SELECTORES DE DÍAS
+   Controles para escoger días.
+   ====================================================================== */
+
+.day-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.day-selector label {
+  margin: 0;
+  cursor: pointer;
+}
+
+.day-selector input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.day-selector span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--sap-border);
+  border-radius: 999px;
+  background: var(--sap-surface);
+  color: var(--sap-muted);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.day-selector input:checked+span {
+  background: var(--sap-blue-700);
+  border-color: var(--sap-blue-700);
+  color: #fff;
+}
+
+
+/* ======================================================================
+   SECCIÓN 13 — ASISTENCIA Y FILTROS DE FECHA
+   Formularios rápidos de operaciones.
+   ====================================================================== */
+
+.attendance-quick-form {
+  display: grid;
+  grid-template-columns: minmax(220px,.8fr) minmax(260px,1.2fr) auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.attendance-quick-form label, .date-filter-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  color: var(--sap-text);
+  font-size: .84rem;
+  font-weight: 700;
+}
+
+.attendance-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.compact-toolbar {
+  margin-top: 15px;
+}
+
+.date-filter-form {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.date-filter-form label {
+  min-width: 220px;
+}
+
+
+/* ======================================================================
+   SECCIÓN 14 — RESPONSIVO DE FORMULARIOS
+   Adaptación de herramientas en tabletas y móviles.
+   ====================================================================== */
+
+@media (max-width:1000px) {
+  .operation-form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .attendance-quick-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .attendance-buttons {
+    grid-column: 1/-1;
+  }
+}
+
+@media (max-width:650px) {
+  .operation-form-grid, .attendance-quick-form {
+    grid-template-columns: 1fr;
+  }
+
+  .operation-form-grid .wide-field, .attendance-buttons {
+    grid-column: auto;
+  }
+
+  .form-submit-row .action-btn, .attendance-buttons .action-btn {
+    width: 100%;
+  }
+
+  .attendance-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Navegación administrativa con más funciones sin perder equilibrio */
+
+
+/* ======================================================================
+   SECCIÓN 15 — ADAPTACIÓN DE NAVEGACIÓN ANCHA
+   Menús con muchas funciones.
+   ====================================================================== */
+
+@media (max-width:1500px) {
+  .admin-nav-links {
+    gap: 3px !important;
+  }
+
+  .admin-nav-links .btn-dashboard {
+    padding: 8px 8px !important;
+    font-size: .78rem !important;
+  }
+
+  .admin-account-actions {
+    gap: 5px !important;
+  }
+
+  .admin-account-actions .btn-tema, .admin-account-actions .btn-logout {
+    padding: 8px 10px !important;
+    font-size: .8rem !important;
+  }
+}
+
+@media (max-width:1320px) {
+  .admin-account-actions .user-pill {
+    display: none !important;
+  }
+}
+
+/* Navegación entre módulos: evita regresar al dashboard para cada tarea */
+
+
+/* ======================================================================
+   SECCIÓN 16 — NAVEGACIÓN ENTRE MÓDULOS
+   Accesos rápidos desde la administración.
+   ====================================================================== */
+
+.module-quick-nav {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px max(14px,4vw);
+  background: var(--sap-surface);
+  border-bottom: 1px solid var(--sap-border);
+  position: sticky;
+  top: 0;
+  z-index: 990;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.admin-topbar+.module-quick-nav {
+  top: 88px;
+}
+
+.module-quick-nav a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  color: var(--sap-muted);
+  font-size: .78rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.module-quick-nav a i {
+  color: var(--sap-blue-700);
+}
+
+.module-quick-nav a:hover {
+  background: var(--sap-soft);
+  color: var(--sap-blue-700);
+}
+
+
+/* ======================================================================
+   SECCIÓN 17 — RESPONSIVO DE NAVEGACIÓN
+   Distribución de enlaces en pantallas pequeñas.
+   ====================================================================== */
+
+@media (max-width:720px) {
+  .admin-topbar+.module-quick-nav {
+    top: 72px;
+  }
+
+  .module-quick-nav {
+    justify-content: flex-start;
+    height: 46px;
+    padding-inline: 12px;
+  }
+}
+
+.report-quick-nav {
+  position: relative !important;
+  top: auto !important;
+  z-index: 900 !important;
+}
+
+
+/* ======================================================================
+   SECCIÓN 18 — BARRA SUPERIOR UNIFICADA
+   Logotipo, perfil, acciones y cerrar sesión.
+   ====================================================================== */
+
+.admin-topbar.sap-global-topbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1040 !important;
+  min-height: 94px !important;
+  padding: 14px clamp(18px,4vw,56px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 24px !important;
+  background: var(--sap-surface) !important;
+  border-bottom: 1px solid var(--sap-border) !important;
+}
+
+.sap-global-brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  color: var(--sap-text) !important;
+  text-decoration: none !important;
+  min-width: max-content;
+}
+
+.sap-global-brand img {
+  width: 58px !important;
+  height: 58px !important;
+  object-fit: contain !important;
+}
+
+.sap-global-brand .brand-copy {
+  display: flex !important;
+  flex-direction: column !important;
+  line-height: 1.15 !important;
+}
+
+.sap-global-brand .brand-copy strong {
+  font-size: 1rem !important;
+  color: var(--sap-text) !important;
+}
+
+.sap-global-brand .brand-copy small {
+  font-size: .78rem !important;
+  color: var(--sap-muted) !important;
+  margin-top: 4px !important;
+}
+
+.sap-global-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+.sap-global-actions .admin-chip, .sap-global-actions .topbar-btn {
+  min-height: 40px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  padding: 8px 13px !important;
+  border: 1px solid var(--sap-border) !important;
+  border-radius: 12px !important;
+  background: var(--sap-surface) !important;
+  color: var(--sap-text) !important;
+  font-size: .84rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: border-color .18s ease,color .18s ease,background-color .18s ease !important;
+}
+
+.sap-global-actions .admin-chip {
+  background: var(--sap-soft) !important;
+}
+
+.sap-global-actions .topbar-btn:hover {
+  border-color: var(--sap-blue-700) !important;
+  color: var(--sap-blue-700) !important;
+  background: var(--sap-soft) !important;
+  transform: none !important;
+}
+
+.sap-global-actions .danger-outline {
+  color: var(--sap-danger) !important;
+}
+
+.sap-global-actions .danger-outline:hover {
+  border-color: var(--sap-danger) !important;
+  color: var(--sap-danger) !important;
+}
+
+
+/* ======================================================================
+   SECCIÓN 19 — ACCESOS RÁPIDOS UNIFORMES
+   Navegación compacta y apariencia compartida.
+   ====================================================================== */
+
+.module-quick-nav.sap-flat-quick-nav, .public-quick-nav.sap-flat-quick-nav {
+  position: sticky !important;
+  top: 94px !important;
+  z-index: 1030 !important;
+  min-height: 58px !important;
+  height: auto !important;
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: center !important;
+  gap: 24px !important;
+  padding: 0 max(16px,4vw) !important;
+  background: var(--sap-surface) !important;
+  border-bottom: 1px solid var(--sap-border) !important;
+  box-shadow: 0 5px 18px rgba(15,45,78,.035) !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scrollbar-width: thin !important;
+}
+
+.module-quick-nav.sap-flat-quick-nav a, .public-quick-nav.sap-flat-quick-nav a {
+  flex: 0 0 auto !important;
+  min-height: 58px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  padding: 4px 2px 2px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-bottom: 3px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--sap-muted) !important;
+  font-size: .82rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+  transition: color .18s ease,border-color .18s ease !important;
+}
+
+.module-quick-nav.sap-flat-quick-nav a i, .public-quick-nav.sap-flat-quick-nav a i {
+  color: var(--sap-blue-700) !important;
+  font-size: .93rem !important;
+}
+
+.module-quick-nav.sap-flat-quick-nav a:hover,
+.public-quick-nav.sap-flat-quick-nav a:hover,
+.module-quick-nav.sap-flat-quick-nav a.active,
+.public-quick-nav.sap-flat-quick-nav a.active {
+  color: var(--sap-blue-700) !important;
+  border-bottom-color: var(--sap-blue-700) !important;
+  background: transparent !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Los formularios ya no necesitan botones flotantes de navegación/tema cuando existe la cabecera global. */
+
+
+/* ======================================================================
+   SECCIÓN 20 — OCULTAR CONTROLES DUPLICADOS
+   Reglas cuando existe encabezado global.
+   ====================================================================== */
+
+body.sap-unified-admin .form-back-fixed,
+body.sap-unified-admin .theme-btn,
+body.sap-unified-admin .theme-toggle-btn,
+body.sap-unified-admin .nav-back-btn {
+  display: none !important;
+}
+
+body.sap-unified-admin .main-container {
+  margin-top: 0 !important;
+}
+
+/* Barra pública con la misma gramática visual que administración. */
+
+
+/* ======================================================================
+   SECCIÓN 21 — BARRA SUPERIOR DEL SITIO PÚBLICO
+   Marca y botones públicos.
+   ====================================================================== */
+
+.public-global-topbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1040 !important;
+  min-height: 94px !important;
+  padding: 14px clamp(18px,4vw,56px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 24px !important;
+  background: var(--sap-surface) !important;
+  border-bottom: 1px solid var(--sap-border) !important;
+}
+
+.public-global-topbar .public-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--sap-text);
+}
+
+.public-global-topbar .public-brand img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.public-global-topbar .public-brand span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.public-global-topbar .public-brand strong {
+  font-size: 1rem;
+}
+
+.public-global-topbar .public-brand small {
+  font-size: .78rem;
+  color: var(--sap-muted);
+  margin-top: 4px;
+}
+
+.public-global-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.public-global-actions .sap-top-utility {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 13px;
+  border: 1px solid var(--sap-border);
+  border-radius: 12px;
+  background: var(--sap-surface);
+  color: var(--sap-text);
+  font-size: .84rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.public-global-actions .sap-top-utility:hover {
+  border-color: var(--sap-blue-700);
+  color: var(--sap-blue-700);
+  background: var(--sap-soft);
+  text-decoration: none;
+}
+
+
+/* ======================================================================
+   SECCIÓN 22 — ADAPTACIÓN DE CABECERA PÚBLICA
+   Distribución responsiva.
+   ====================================================================== */
+
+@media (max-width:900px) {
+  .admin-topbar.sap-global-topbar, .public-global-topbar {
+    min-height: 78px !important;
+    padding: 10px 14px !important;
+  }
+
+  .sap-global-brand img, .public-global-topbar .public-brand img {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .sap-global-brand .brand-copy, .public-global-topbar .public-brand span {
+    display: none !important;
+  }
+
+  .sap-global-actions .admin-chip {
+    display: none !important;
+  }
+
+  .sap-global-actions .topbar-btn span, .public-global-actions .sap-top-utility span {
+    display: none !important;
+  }
+
+  .sap-global-actions .topbar-btn, .public-global-actions .sap-top-utility {
+    width: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
+  }
+
+  .module-quick-nav.sap-flat-quick-nav, .public-quick-nav.sap-flat-quick-nav {
+    top: 78px !important;
+    justify-content: flex-start !important;
+    gap: 22px !important;
+    padding: 0 14px !important;
+  }
+}
+
+@media (max-width:520px) {
+  .module-quick-nav.sap-flat-quick-nav a, .public-quick-nav.sap-flat-quick-nav a {
+    font-size: .78rem !important;
+    min-height: 54px !important;
+  }
+
+  .module-quick-nav.sap-flat-quick-nav, .public-quick-nav.sap-flat-quick-nav {
+    min-height: 54px !important;
+  }
+}
+
+/* Normalización de layout para formularios antiguos al usar la cabecera global. */
+
+
+/* ======================================================================
+   SECCIÓN 23 — NORMALIZACIÓN DE FORMULARIOS ADMINISTRATIVOS
+   Alinea formularios antiguos con el diseño actual.
+   ====================================================================== */
+
+body.sap-unified-admin {
+  display: block !important;
+  justify-content: initial !important;
+  align-items: initial !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: auto !important;
+  min-height: 100vh !important;
+}
+
+body.sap-unified-admin > .main-container, body.sap-unified-admin > .form-wrapper {
+  padding-top: 36px !important;
+  padding-bottom: 42px !important;
+}
+
+body.sap-unified-admin > .form-card {
+  margin: 36px auto 42px !important;
+}
+
+body.sap-unified-admin .report-form-card {
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+@media (max-width:650px) {
+  body.sap-unified-admin > .main-container, body.sap-unified-admin > .form-wrapper {
+    padding-top: 24px !important;
+    padding-bottom: 30px !important;
+  }
+
+  body.sap-unified-admin > .form-card {
+    margin: 24px auto 30px !important;
+    width: min(100% - 24px,760px) !important;
+  }
+}
+
+
+/* ======================================================================
+   SECCIÓN 24 — CABECERA COMÚN DE MÓDULOS
+   Aplica un mismo estilo a páginas administrativas.
+   ====================================================================== */
+
+body.sap-unified-admin .admin-shell, body.sap-unified-admin .report-page {
+  width: min(1500px,94vw) !important;
+  max-width: 1500px !important;
+  margin-inline: auto !important;
+  padding-top: 34px !important;
+  padding-bottom: 70px !important;
+}
+
+body.sap-unified-admin .module-hero, body.sap-unified-admin .report-hero {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 28px !important;
+  min-height: 205px !important;
+  margin: 0 0 22px !important;
+  padding: 30px 32px !important;
+  border: 1px solid rgba(75,184,250,.16) !important;
+  border-radius: 24px !important;
+  background: linear-gradient(135deg,#0c2756 0%,#174f8c 58%,#1d5f9d 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 14px 38px rgba(16,58,108,.17) !important;
+  overflow: hidden;
+}
+
+body.sap-unified-admin .module-hero>div:first-child, body.sap-unified-admin .report-hero-copy {
+  max-width: 850px !important;
+  min-width: 0;
+}
+
+body.sap-unified-admin .module-hero .eyebrow, body.sap-unified-admin .report-hero .eyebrow {
+  color: #4BB8FA !important;
+  text-transform: uppercase !important;
+  letter-spacing: .10em !important;
+  font-size: .78rem !important;
+  font-weight: 800 !important;
+}
+
+body.sap-unified-admin .module-hero h1, body.sap-unified-admin .report-hero h1 {
+  margin: 7px 0 8px !important;
+  color: #fff !important;
+  font-size: clamp(2rem,3vw,3.2rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.08 !important;
+}
+
+body.sap-unified-admin .module-hero p, body.sap-unified-admin .report-hero p {
+  margin: 0 !important;
+  max-width: 800px !important;
+  color: #dcecff !important;
+  font-size: 1rem !important;
+  line-height: 1.65 !important;
+}
+
+body.sap-unified-admin .module-hero .hero-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+}
+
+body.sap-unified-admin .module-hero .action-btn.secondary {
+  background: #fff !important;
+  border: 1px solid #fff !important;
+  color: #1d5f9d !important;
+}
+
+body.sap-unified-admin .module-hero .action-btn.secondary:hover {
+  background: #eef8ff !important;
+  color: #174f8c !important;
+}
+
+body.sap-unified-admin .module-hero .action-btn.ghost {
+  background: rgba(255,255,255,.04) !important;
+  border: 1px solid rgba(255,255,255,.46) !important;
+  color: #fff !important;
+}
+
+body.sap-unified-admin .module-hero .action-btn.ghost:hover {
+  background: rgba(255,255,255,.12) !important;
+  color: #fff !important;
+}
+
+body.sap-unified-admin .report-hero-note {
+  min-width: 235px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 15px !important;
+  padding: 17px 19px !important;
+  border: 1px solid rgba(255,255,255,.20) !important;
+  border-radius: 17px !important;
+  background: rgba(255,255,255,.09) !important;
+  color: #fff !important;
+}
+
+body.sap-unified-admin .report-hero-note i {
+  color: #67c8ff !important;
+}
+
+body.sap-unified-admin .report-hero-note strong {
+  color: #fff !important;
+}
+
+body.sap-unified-admin .report-hero-note span {
+  color: #dcecff !important;
+}
+
+/* Tarjetas y superficies con el mismo ritmo visual de Avisos. */
+
+
+/* ======================================================================
+   SECCIÓN 25 — TARJETAS E INDICADORES UNIFICADOS
+   Apariencia consistente de tarjetas de métricas y filtros.
+   ====================================================================== */
+
+body.sap-unified-admin .stats-grid, body.sap-unified-admin .summary-grid {
+  gap: 16px !important;
+  margin-bottom: 20px !important;
+}
+
+body.sap-unified-admin .stat-card,
+body.sap-unified-admin .summary-card,
+body.sap-unified-admin .toolbar-card,
+body.sap-unified-admin .data-card,
+body.sap-unified-admin .comment-card,
+body.sap-unified-admin .filter-card,
+body.sap-unified-admin .report-table-card {
+  background: var(--sap-surface) !important;
+  border: 1px solid var(--sap-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--sap-shadow) !important;
+  color: var(--sap-text) !important;
+}
+
+body.sap-unified-admin .toolbar-card, body.sap-unified-admin .filter-card {
+  border-radius: 22px !important;
+}
+
+body.sap-unified-admin .stat-card small,
+body.sap-unified-admin .stat-card span:last-child,
+body.sap-unified-admin .summary-card span,
+body.sap-unified-admin .toolbar-heading p {
+  color: var(--sap-muted) !important;
+}
+
+body.sap-unified-admin .stat-card strong,
+body.sap-unified-admin .summary-card strong,
+body.sap-unified-admin .toolbar-heading h2 {
+  color: var(--sap-text) !important;
+}
+
+body.sap-unified-admin .stat-icon {
+  background: rgba(21,145,220,.10) !important;
+  color: var(--sap-blue-700) !important;
+}
+
+body.dark-mode.sap-unified-admin .stat-icon {
+  background: #153866 !important;
+  color: var(--sap-blue-500) !important;
+}
+
+/* Reportes: el tema compartido gobierna también filtros, tabla y modal. */
+
+
+/* ======================================================================
+   SECCIÓN 26 — TABLAS Y CAMPOS COMPARTIDOS
+   Tratamiento visual de inputs y filas.
+   ====================================================================== */
+
+body.sap-unified-admin .filter-field input,
+body.sap-unified-admin .filter-field select,
+body.sap-unified-admin .quick-status,
+body.sap-unified-admin .btn-filter-reset {
+  background: var(--sap-soft) !important;
+  color: var(--sap-text) !important;
+  border-color: var(--sap-border) !important;
+}
+
+body.sap-unified-admin .report-table-card .table-custom tbody tr,
+body.sap-unified-admin .report-table-card .report-table tbody tr {
+  background: var(--sap-surface) !important;
+  color: var(--sap-text) !important;
+}
+
+body.sap-unified-admin .report-table-card .report-table td {
+  color: var(--sap-text) !important;
+  border-color: var(--sap-border) !important;
+}
+
+body.sap-unified-admin .report-table-card .report-table thead {
+  background: var(--sap-soft) !important;
+  color: var(--sap-text) !important;
+}
+
+
+/* ======================================================================
+   SECCIÓN 27 — DIÁLOGOS Y VENTANAS DEL MAPA
+   Modal y cabecera para mapa de reportes.
+   ====================================================================== */
+
+body.sap-unified-admin .map-modal-content {
+  background: var(--sap-surface) !important;
+  color: var(--sap-text) !important;
+  border-color: var(--sap-border) !important;
+}
+
+body.sap-unified-admin .map-modal-header {
+  border-color: var(--sap-border) !important;
+}
+
+
+/* ======================================================================
+   SECCIÓN 28 — ADAPTACIÓN FINAL DEL PANEL
+   Ajustes del sistema unificado para móvil.
+   ====================================================================== */
+
+@media (max-width:900px) {
+  body.sap-unified-admin .admin-shell, body.sap-unified-admin .report-page {
+    width: min(100% - 24px,1500px) !important;
+    padding-top: 24px !important;
+  }
+
+  body.sap-unified-admin .module-hero, body.sap-unified-admin .report-hero {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    padding: 24px !important;
+  }
+
+  body.sap-unified-admin .module-hero .hero-actions {
+    justify-content: flex-start !important;
+    width: 100% !important;
+  }
+
+  body.sap-unified-admin .report-hero-note {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+}

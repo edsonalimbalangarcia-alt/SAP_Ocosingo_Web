@@ -1,0 +1,297 @@
+/*
+ * ARCHIVO: css/estiloCrearEmpleado.css
+ * FUNCIÓN: Formulario para registrar empleados.
+ * GUÍA: Lee cada SECCIÓN de arriba hacia abajo. Los selectores identifican
+ * elementos de HTML y las propiedades describen su apariencia.
+ * IMPORTANTE: Se conservó el orden de todas las reglas originales para no
+ * alterar la cascada CSS ni los resultados visuales.
+ */
+
+
+/* ======================================================================
+   SECCIÓN 01 — VARIABLES DE COLORES
+   Valores reutilizables para el formulario.
+   ====================================================================== */
+
+:root {
+  --azul-oscuro: #2C5EAD;
+  --azul-medio: #1591DC;
+  --azul-claro: #4BB8FA;
+  --azul-palido: #C4E2F5;
+  --bg-main: #f4f7fb;
+  --bg-card: #fff;
+  --bg-soft: #f8fbfe;
+  --text-main: #26364a;
+  --text-muted: #5C7C9C;
+  --border: #dce8f3;
+  --shadow: 0 18px 45px rgba(44,94,173,.12);
+}
+
+
+/* ======================================================================
+   SECCIÓN 02 — MODO OSCURO
+   Paleta para tema nocturno.
+   ====================================================================== */
+
+body.dark-mode {
+  --bg-main: #0B1320;
+  --bg-card: #121C2D;
+  --bg-soft: #0C1B3F;
+  --text-main: #e6edf5;
+  --text-muted: #8BA2B5;
+  --border: #2D3748;
+  --shadow: 0 18px 45px rgba(0,0,0,.34);
+}
+
+
+/* ======================================================================
+   SECCIÓN 03 — BASE DE LA PÁGINA
+   Configuración general del documento.
+   ====================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: "Roboto",Arial,sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 92px 20px 42px;
+  transition: .25s ease;
+}
+
+
+/* ======================================================================
+   SECCIÓN 04 — TARJETA Y TÍTULO DEL FORMULARIO
+   Panel e identificación del formulario de empleado.
+   ====================================================================== */
+
+.form-card {
+  width: min(760px,100%);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 32px clamp(22px,5vw,44px);
+  box-shadow: var(--shadow);
+}
+
+.form-header {
+  text-align: center;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 25px;
+}
+
+.form-header i {
+  color: var(--azul-medio) !important;
+}
+
+.form-header h3 {
+  margin: 0;
+  color: var(--azul-oscuro);
+  font-size: 1.65rem;
+  font-weight: 700;
+}
+
+body.dark-mode .form-header h3 {
+  color: var(--azul-claro);
+}
+
+.form-header p {
+  margin: 7px 0 0;
+  color: var(--text-muted);
+  font-size: .93rem;
+}
+
+
+/* ======================================================================
+   SECCIÓN 05 — ETIQUETAS Y CAMPOS PARA ESCRIBIR
+   Textos, cajas y estados de los inputs.
+   ====================================================================== */
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--azul-oscuro);
+  font-weight: 650;
+  font-size: .86rem;
+  margin-bottom: 7px;
+}
+
+body.dark-mode .form-group label {
+  color: var(--azul-claro);
+}
+
+.form-control {
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  color: var(--text-main);
+  padding: 0 14px;
+  outline: none;
+  box-shadow: none !important;
+}
+
+.form-control:focus {
+  border-color: var(--azul-claro);
+  box-shadow: 0 0 0 3px rgba(75,184,250,.14) !important;
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+
+
+/* ======================================================================
+   SECCIÓN 06 — ORGANIZACIÓN EN FILAS
+   Distribución de campos juntos.
+   ====================================================================== */
+
+.row-custom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+
+/* ======================================================================
+   SECCIÓN 07 — BOTONES DE GUARDAR Y CANCELAR
+   Apariencia de acciones para el formulario.
+   ====================================================================== */
+
+.btn-submit {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--azul-oscuro);
+  color: #fff;
+  font-weight: 650;
+  transition: .2s ease;
+}
+
+.btn-submit:hover {
+  background: var(--azul-medio);
+  transform: translateY(-1px);
+  color: #fff;
+}
+
+.btn-cancel {
+  color: var(--text-muted) !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn-cancel:hover {
+  color: var(--azul-medio) !important;
+  text-decoration: none;
+}
+
+
+/* ======================================================================
+   SECCIÓN 08 — NAVEGACIÓN Y CAMBIO DE TEMA
+   Botones flotantes de regresar y tema.
+   ====================================================================== */
+
+.theme-toggle-btn, .btn-back-fixed {
+  position: fixed;
+  top: 20px;
+  z-index: 1100;
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  box-shadow: 0 6px 20px rgba(24,64,103,.08);
+  font-weight: 600;
+  font-size: .88rem;
+  transition: .2s ease;
+}
+
+.btn-back-fixed {
+  left: 24px;
+}
+
+.theme-toggle-btn {
+  right: 24px;
+  cursor: pointer;
+}
+
+.theme-toggle-btn:hover, .btn-back-fixed:hover {
+  border-color: var(--azul-claro);
+  color: var(--azul-medio);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+
+/* ======================================================================
+   SECCIÓN 09 — ERRORES Y MENSAJES
+   Alertas y validación de campos.
+   ====================================================================== */
+
+.alert {
+  border: 0;
+  border-radius: 12px;
+}
+
+.error-msg {
+  color: #c93f4d !important;
+}
+
+.input-error {
+  border-color: #c93f4d !important;
+}
+
+
+/* ======================================================================
+   SECCIÓN 10 — DISEÑO PARA CELULARES
+   Ajustes para espacios pequeños.
+   ====================================================================== */
+
+@media (max-width:650px) {
+  body {
+    padding: 84px 12px 25px;
+  }
+
+  .form-card {
+    padding: 24px 18px;
+  }
+
+  .row-custom {
+    grid-template-columns: 1fr;
+  }
+
+  .btn-back-fixed span, .theme-toggle-btn span {
+    display: none;
+  }
+
+  .btn-back-fixed, .theme-toggle-btn {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .btn-back-fixed {
+    left: 14px;
+  }
+
+  .theme-toggle-btn {
+    right: 14px;
+  }
+}

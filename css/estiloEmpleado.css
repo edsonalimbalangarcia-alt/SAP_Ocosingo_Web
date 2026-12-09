@@ -1,0 +1,1044 @@
+/*
+ * ARCHIVO: css/estiloEmpleado.css
+ * FUNCIÓN: Listado, búsqueda y detalles de personal.
+ * GUÍA: Lee cada SECCIÓN de arriba hacia abajo. Los selectores identifican
+ * elementos de HTML y las propiedades describen su apariencia.
+ * IMPORTANTE: Se conservó el orden de todas las reglas originales para no
+ * alterar la cascada CSS ni los resultados visuales.
+ */
+
+
+/* ======================================================================
+   SECCIÓN 01 — VARIABLES Y COLORES GENERALES
+   Paleta del módulo Personal o Empleados.
+   ====================================================================== */
+
+:root {
+  --azul-oscuro: #2C5EAD;
+  --azul-medio: #1591DC;
+  --azul-claro: #4BB8FA;
+  --azul-palido: #C4E2F5;
+  --bg-main: #f4f7fb;
+  --bg-surface: #ffffff;
+  --bg-soft: #f8fbfe;
+  --text-main: #26364a;
+  --text-heading: #2C5EAD;
+  --text-muted: #5C7C9C;
+  --border: #dce8f3;
+  --shadow: 0 12px 28px rgba(44,94,173,.08);
+  --shadow-soft: 0 6px 18px rgba(44,94,173,.06);
+  --danger: #c93f4d;
+  --success: #21855b;
+  --warning: #c9851a;
+}
+
+
+/* ======================================================================
+   SECCIÓN 02 — MODO OSCURO
+   Valores del tema oscuro.
+   ====================================================================== */
+
+body.dark-mode {
+  --bg-main: #0B1320;
+  --bg-surface: #121C2D;
+  --bg-soft: #0C1B3F;
+  --text-main: #e6edf5;
+  --text-heading: #4BB8FA;
+  --text-muted: #8BA2B5;
+  --border: #2D3748;
+  --shadow: 0 14px 32px rgba(0,0,0,.28);
+  --shadow-soft: 0 6px 18px rgba(0,0,0,.20);
+}
+
+
+/* ======================================================================
+   SECCIÓN 03 — BASE DE LA PÁGINA
+   Tipografía, comportamiento global y enlaces.
+   ====================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: "Roboto",Arial,sans-serif;
+  min-height: 100vh;
+  transition: background .25s ease,color .25s ease;
+}
+
+a {
+  text-decoration: none;
+}
+
+
+/* ======================================================================
+   SECCIÓN 04 — BARRA SUPERIOR
+   Marca, título del sitio y navegación.
+   ====================================================================== */
+
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  min-height: 88px;
+  padding: 12px clamp(18px,4vw,58px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 18px rgba(15,45,78,.05);
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-main);
+}
+
+.brand-area img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-copy strong {
+  font-size: 1rem;
+  color: var(--text-heading);
+}
+
+.brand-copy small {
+  font-size: .78rem;
+  color: var(--text-muted);
+  margin-top: 5px;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-chip, .topbar-btn {
+  min-height: 42px;
+  border-radius: 999px;
+  padding: 9px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .9rem;
+}
+
+.admin-chip {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.topbar-btn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.topbar-btn:hover {
+  border-color: var(--azul-claro);
+  color: var(--text-heading);
+  transform: translateY(-1px);
+}
+
+.danger-outline {
+  color: var(--danger);
+}
+
+
+/* ======================================================================
+   SECCIÓN 05 — PRESENTACIÓN DEL MÓDULO
+   Zona principal y encabezado de Personal.
+   ====================================================================== */
+
+.admin-shell {
+  width: min(1500px,calc(100% - 40px));
+  margin: 0 auto;
+  padding: 34px 0 55px;
+}
+
+.module-hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: flex-end;
+  margin-bottom: 25px;
+}
+
+.module-hero>div:first-child {
+  max-width: 830px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--azul-medio);
+  font-size: .86rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  margin-bottom: 8px;
+}
+
+.module-hero h1 {
+  margin: 0;
+  color: var(--text-heading);
+  font-size: clamp(2rem,3vw,3rem);
+  line-height: 1.08;
+  font-weight: 700;
+}
+
+.module-hero p {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+
+/* ======================================================================
+   SECCIÓN 06 — BOTONES DE ACCIONES
+   Botones de trabajo y sus diferentes estados.
+   ====================================================================== */
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.action-btn {
+  height: 44px;
+  padding: 0 17px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: .9rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: .2s ease;
+  white-space: nowrap;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+.action-btn.primary {
+  background: var(--azul-oscuro);
+  color: #fff;
+}
+
+.action-btn.secondary {
+  background: var(--bg-surface);
+  color: var(--azul-medio);
+  border-color: var(--azul-palido);
+}
+
+.action-btn.ghost {
+  background: transparent;
+  color: var(--text-heading);
+  border-color: var(--border);
+}
+
+body.dark-mode .action-btn.primary {
+  background: var(--azul-claro);
+  color: #07111f;
+}
+
+body.dark-mode .action-btn.secondary {
+  border-color: #1f4d73;
+}
+
+
+/* ======================================================================
+   SECCIÓN 07 — TARJETAS DE ESTADÍSTICAS
+   Indicadores y cifras resumidas.
+   ====================================================================== */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+  box-shadow: var(--shadow-soft);
+}
+
+.stat-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 13px;
+  background: var(--azul-palido);
+  color: var(--azul-oscuro);
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  flex: 0 0 auto;
+}
+
+body.dark-mode .stat-icon {
+  background: #153866;
+  color: var(--azul-claro);
+}
+
+.stat-card div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-card small {
+  color: var(--text-muted);
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+.stat-card strong {
+  font-size: 1.75rem;
+  color: var(--text-heading);
+  line-height: 1.15;
+  margin: 4px 0;
+}
+
+.stat-card span:last-child {
+  color: var(--text-muted);
+  font-size: .76rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* ======================================================================
+   SECCIÓN 08 — PANEL DE FILTROS Y BÚSQUEDAS
+   Controles para localizar empleados.
+   ====================================================================== */
+
+.toolbar-card, .data-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.toolbar-card {
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.toolbar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.toolbar-heading h2 {
+  font-size: 1.05rem;
+  color: var(--text-heading);
+  margin: 0 0 3px;
+}
+
+.toolbar-heading p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: .86rem;
+}
+
+.result-badge {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 13px;
+  color: var(--text-muted);
+  font-size: .82rem;
+}
+
+.result-badge strong {
+  color: var(--text-heading);
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: minmax(280px,2fr) minmax(160px,.7fr) minmax(190px,.8fr) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.filters-grid label {
+  margin: 0;
+}
+
+.filters-grid label>span {
+  display: block;
+  color: var(--text-muted);
+  font-size: .76rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.filters-grid input, .filters-grid select {
+  width: 100%;
+  height: 44px;
+  border: 1px solid var(--border);
+  background: var(--bg-main);
+  color: var(--text-main);
+  border-radius: 11px;
+  padding: 0 12px;
+  outline: none;
+  transition: .2s ease;
+}
+
+.filters-grid input:focus, .filters-grid select:focus {
+  border-color: var(--azul-claro);
+  box-shadow: 0 0 0 3px rgba(75,184,250,.13);
+}
+
+.search-box>div {
+  position: relative;
+}
+
+.search-box>div i {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.search-box input {
+  padding-left: 38px;
+}
+
+.filter-action {
+  display: flex;
+}
+
+.clear-btn {
+  height: 44px;
+  padding: 0 15px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  color: var(--text-heading);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  border-color: var(--azul-claro);
+}
+
+
+/* ======================================================================
+   SECCIÓN 09 — TABLA DE EMPLEADOS
+   Filas, columnas y datos personales en la tabla.
+   ====================================================================== */
+
+.data-card {
+  overflow: hidden;
+}
+
+.table-responsive {
+  margin: 0;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+}
+
+.admin-table thead {
+  background: var(--bg-soft);
+}
+
+.admin-table th {
+  padding: 14px 17px;
+  text-align: left;
+  color: var(--text-muted);
+  font-size: .74rem;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 16px 17px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  color: var(--text-main);
+  font-size: .9rem;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-table tbody tr {
+  transition: background .15s ease;
+}
+
+.admin-table tbody tr:hover {
+  background: var(--bg-soft);
+}
+
+.identity-cell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 190px;
+}
+
+.identity-cell>div, .address-cell, .personal-data {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.identity-cell strong, .address-cell strong {
+  font-weight: 650;
+  color: var(--text-main);
+}
+
+.identity-cell small, .address-cell small, .personal-data small {
+  color: var(--text-muted);
+  font-size: .78rem;
+}
+
+.avatar-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg,var(--azul-oscuro),var(--azul-medio));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+
+.contact-link {
+  color: var(--azul-medio);
+  font-weight: 600;
+}
+
+.contact-link:hover {
+  color: var(--azul-oscuro);
+  text-decoration: underline;
+}
+
+.soft-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: 100%;
+  background: var(--azul-palido);
+  color: #183f70;
+  border-radius: 999px;
+  padding: 5px 9px;
+  font-size: .76rem;
+  font-weight: 650;
+}
+
+body.dark-mode .soft-badge {
+  background: #153866;
+  color: var(--azul-claro);
+}
+
+
+/* ======================================================================
+   SECCIÓN 10 — BOTONES POR REGISTRO
+   Acciones para cada empleado.
+   ====================================================================== */
+
+.actions-column {
+  text-align: right !important;
+}
+
+.actions-cell {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-surface);
+  display: inline-grid;
+  place-items: center;
+  margin-left: 4px;
+  cursor: pointer;
+  transition: .18s ease;
+  vertical-align: middle;
+}
+
+.icon-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.icon-btn.details {
+  color: var(--azul-medio);
+}
+
+.icon-btn.report {
+  color: var(--success);
+}
+
+.icon-btn.edit {
+  color: var(--warning);
+}
+
+.icon-btn.delete {
+  color: var(--danger);
+}
+
+
+/* ======================================================================
+   SECCIÓN 11 — VISTA SIN RESULTADOS
+   Pantalla cuando no hay empleados disponibles.
+   ====================================================================== */
+
+.empty-state {
+  text-align: center;
+  padding: 58px 20px;
+  color: var(--text-muted);
+}
+
+.empty-state i {
+  font-size: 2.2rem;
+  color: var(--azul-claro);
+  margin-bottom: 12px;
+}
+
+.empty-state h3 {
+  color: var(--text-heading);
+  font-size: 1.1rem;
+  margin: 0 0 7px;
+}
+
+.empty-state p {
+  margin: 0;
+}
+
+
+/* ======================================================================
+   SECCIÓN 12 — MODAL DE DETALLES
+   Ventana y cuadrícula de información de cada empleado.
+   ====================================================================== */
+
+.detail-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.detail-modal.open {
+  display: flex;
+}
+
+.detail-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgba(3,12,25,.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.detail-panel {
+  position: relative;
+  z-index: 2;
+  width: min(600px,100%);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 26px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.30);
+}
+
+.modal-close {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.modal-kicker {
+  color: var(--azul-medio);
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.detail-panel h2 {
+  color: var(--text-heading);
+  font-size: 1.55rem;
+  margin: 5px 48px 20px 0;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.detail-grid>div {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 12px;
+}
+
+.detail-grid .wide {
+  grid-column: 1/-1;
+}
+
+.detail-grid span {
+  display: block;
+  color: var(--text-muted);
+  font-size: .73rem;
+  margin-bottom: 4px;
+}
+
+.detail-grid strong {
+  color: var(--text-main);
+  font-size: .9rem;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+
+/* ======================================================================
+   SECCIÓN 13 — MENSAJES Y VENTANAS AUXILIARES
+   Ajusta mensajes emergentes.
+   ====================================================================== */
+
+.swal2-popup {
+  font-family: "Roboto",Arial,sans-serif !important;
+  border-radius: 18px !important;
+}
+
+
+/* ======================================================================
+   SECCIÓN 14 — DISEÑO ADAPTABLE A PANTALLAS
+   Cambios para tabletas y celulares.
+   ====================================================================== */
+
+@media (max-width:1050px) {
+  .stats-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .module-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .hero-actions {
+    justify-content: flex-start;
+  }
+
+  .filters-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filter-action {
+    align-self: end;
+  }
+}
+
+@media (max-width:720px) {
+  .admin-topbar {
+    padding: 10px 14px;
+    min-height: 72px;
+  }
+
+  .brand-area img {
+    width: 48px;
+    height: 48px;
+  }
+
+  .brand-copy {
+    display: none;
+  }
+
+  .admin-chip {
+    display: none;
+  }
+
+  .topbar-btn span {
+    display: none;
+  }
+
+  .topbar-btn {
+    width: 42px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .admin-shell {
+    width: min(100% - 24px,1500px);
+    padding-top: 24px;
+  }
+
+  .module-hero h1 {
+    font-size: 2rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 15px;
+  }
+
+  .stat-card strong {
+    font-size: 1.45rem;
+  }
+
+  .stat-card span:last-child {
+    white-space: normal;
+  }
+
+  .filters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar-heading {
+    align-items: flex-start;
+  }
+
+  .admin-table thead {
+    display: none;
+  }
+
+  .admin-table, .admin-table tbody, .admin-table tr, .admin-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .admin-table tr {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .admin-table td {
+    border: 0;
+    padding: 8px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .admin-table td::before {
+    content: attr(data-label);
+    color: var(--text-muted);
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    flex: 0 0 92px;
+    padding-top: 5px;
+  }
+
+  .admin-table td>div, .admin-table td>a {
+    max-width: calc(100% - 108px);
+  }
+
+  .admin-table .actions-cell {
+    justify-content: flex-end;
+    padding-top: 12px;
+  }
+
+  .admin-table .actions-cell::before {
+    margin-right: auto;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-grid .wide {
+    grid-column: auto;
+  }
+}
+
+@media (max-width:480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .action-btn {
+    width: 100%;
+  }
+
+  .toolbar-heading {
+    flex-direction: column;
+  }
+
+  .detail-panel {
+    padding: 22px 18px;
+  }
+
+  .modal-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .admin-table td {
+    display: block;
+  }
+
+  .admin-table td::before {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .admin-table td>div, .admin-table td>a {
+    max-width: 100%;
+  }
+
+  .actions-cell {
+    display: flex !important;
+  }
+
+  .actions-cell::before {
+    display: none !important;
+  }
+}
+
+
+/* ======================================================================
+   SECCIÓN 15 — HERRAMIENTAS ADICIONALES DE PERSONAL
+   Estado de herramientas, privacidad y filtros complementarios.
+   ====================================================================== */
+
+.toolbar-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.privacy-btn {
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0 12px;
+  background: var(--bg-surface);
+  color: var(--text-heading);
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.privacy-btn:hover {
+  border-color: var(--azul-claro);
+}
+
+.employee-filters {
+  grid-template-columns: minmax(280px,2fr) minmax(170px,.8fr) minmax(190px,.9fr) auto;
+}
+
+
+/* ======================================================================
+   SECCIÓN 16 — ÚLTIMOS AJUSTES RESPONSIVOS
+   Cambios adicionales para pantallas de menor ancho.
+   ====================================================================== */
+
+@media (max-width:1050px) {
+  .employee-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width:720px) {
+  .employee-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar-status {
+    justify-content: flex-start;
+  }
+}
+
+
+/* ======================================================================
+   SECCIÓN 17 — BLOQUEO DE FONDO AL ABRIR MODAL
+   Impide desplazar la página cuando está abierta una ventana de detalles.
+   ====================================================================== */
+
+body.detail-open {
+  overflow: hidden;
+}

@@ -1,0 +1,624 @@
+/*
+ * ARCHIVO: css/estiloComentarios.css
+ * FUNCIÓN: Consulta y gestión de comentarios recibidos.
+ * GUÍA: Lee cada SECCIÓN de arriba hacia abajo. Los selectores identifican
+ * elementos de HTML y las propiedades describen su apariencia.
+ * IMPORTANTE: Se conservó el orden de todas las reglas originales para no
+ * alterar la cascada CSS ni los resultados visuales.
+ */
+
+
+/* ======================================================================
+   SECCIÓN 01 — VARIABLES DE DISEÑO
+   Colores y valores reutilizables.
+   ====================================================================== */
+
+:root {
+  --bg: #f3f7fb;
+  --surface: #fff;
+  --surface-2: #f8fbff;
+  --text: #17233a;
+  --muted: #667a91;
+  --border: #dfe8f1;
+  --primary: #2C5EAD;
+  --primary-2: #1591DC;
+  --accent: #4BB8FA;
+  --soft: #eaf5fd;
+  --danger: #d9534f;
+  --success: #14825f;
+  --shadow: 0 14px 40px rgba(29,64,105,.09);
+}
+
+
+/* ======================================================================
+   SECCIÓN 02 — MODO OSCURO
+   Colores del tema nocturno.
+   ====================================================================== */
+
+body.dark-mode {
+  --bg: #0B1320;
+  --surface: #121C2D;
+  --surface-2: #172338;
+  --text: #edf6ff;
+  --muted: #8BA2B5;
+  --border: #2D3748;
+  --soft: #10294a;
+  --shadow: 0 14px 40px rgba(0,0,0,.25);
+}
+
+
+/* ======================================================================
+   SECCIÓN 03 — BASE GENERAL
+   Elementos HTML básicos y tipografía.
+   ====================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Roboto",sans-serif;
+  transition: .25s;
+  background-color: .25s;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none !important;
+}
+
+
+/* ======================================================================
+   SECCIÓN 04 — ENCABEZADO DE ADMINISTRADOR
+   Barra superior y accesos.
+   ====================================================================== */
+
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  min-height: 76px;
+  padding: 12px 4vw;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 7px 25px rgba(23,53,88,.05);
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+}
+
+.brand-area img {
+  width: 120px;
+  max-height: 50px;
+  object-fit: contain;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-copy strong {
+  font-size: 1rem;
+}
+
+.brand-copy small {
+  color: var(--muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-chip, .topbar-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.topbar-btn {
+  cursor: pointer;
+}
+
+.topbar-btn:hover {
+  border-color: var(--primary-2);
+  color: var(--primary-2);
+}
+
+.danger-outline:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+
+/* ======================================================================
+   SECCIÓN 05 — ENCABEZADO DEL MÓDULO
+   Presentación y título de Comentarios.
+   ====================================================================== */
+
+.admin-shell {
+  width: min(1500px,94vw);
+  margin: 0 auto;
+  padding: 34px 0 70px;
+}
+
+.module-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 26px;
+  padding: 30px;
+  border-radius: 24px;
+  background: linear-gradient(135deg,#0c2756,#174f8c);
+  color: white;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+
+.module-hero h1 {
+  margin: 7px 0 8px;
+  font-size: clamp(2rem,3vw,3.2rem);
+  font-weight: 800;
+}
+
+.module-hero p {
+  max-width: 780px;
+  margin: 0;
+  color: #dcecff;
+  line-height: 1.65;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: .78rem;
+  font-weight: 800;
+  color: #67c8ff;
+}
+
+
+/* ======================================================================
+   SECCIÓN 06 — BOTONES DE ACCIÓN
+   Acciones generales del módulo.
+   ====================================================================== */
+
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  border-radius: 999px;
+  padding: 11px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.action-btn.secondary {
+  background: #fff;
+  color: #1d5f9d;
+}
+
+.action-btn.ghost {
+  border: 1px solid rgba(255,255,255,.4);
+  color: #fff;
+}
+
+.action-btn:hover {
+  transform: translateY(-1px);
+}
+
+
+/* ======================================================================
+   SECCIÓN 07 — RESUMEN Y ESTADÍSTICAS
+   Contadores de comentarios.
+   ====================================================================== */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 8px 24px rgba(29,64,105,.05);
+}
+
+.stat-card.priority {
+  border-color: #f1b5b5;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: var(--soft);
+  color: var(--primary-2);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+}
+
+.stat-card small, .stat-card span:last-child {
+  color: var(--muted);
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 1.7rem;
+  color: var(--text);
+  line-height: 1.1;
+  margin: 3px 0;
+}
+
+
+/* ======================================================================
+   SECCIÓN 08 — BÚSQUEDA Y FILTROS
+   Controles para filtrar los comentarios.
+   ====================================================================== */
+
+.toolbar-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.toolbar-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+.toolbar-heading h2 {
+  font-size: 1.3rem;
+  margin: 0 0 4px;
+}
+
+.toolbar-heading p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.result-badge {
+  background: var(--soft);
+  color: var(--primary);
+  border-radius: 999px;
+  padding: 8px 13px;
+  white-space: nowrap;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.filters-grid label {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: .86rem;
+}
+
+.filters-grid input, .filters-grid select {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 11px 12px;
+  outline: none;
+}
+
+.search-box>div {
+  position: relative;
+}
+
+.search-box i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+}
+
+.search-box input {
+  padding-left: 36px;
+}
+
+.clear-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+
+/* ======================================================================
+   SECCIÓN 09 — LISTADO DE COMENTARIOS
+   Cuadrícula y tarjetas de comentarios.
+   ====================================================================== */
+
+.comments-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+}
+
+.comment-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 8px 26px rgba(29,64,105,.05);
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+}
+
+.comment-card-head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.comment-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: linear-gradient(135deg,var(--primary),var(--primary-2));
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.comment-identity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.comment-identity strong {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.comment-identity span {
+  font-size: .82rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+
+/* ======================================================================
+   SECCIÓN 10 — ETIQUETAS DE ESTADO
+   Distingue comentarios pendientes y revisados.
+   ====================================================================== */
+
+.status-chip {
+  border-radius: 999px;
+  padding: 7px 10px;
+  font-size: .78rem;
+  font-weight: 800;
+}
+
+.status-chip.pending {
+  background: #fff3d8;
+  color: #9a6400;
+}
+
+.status-chip.reviewed {
+  background: #dcf5eb;
+  color: #107153;
+}
+
+
+/* ======================================================================
+   SECCIÓN 11 — CONTENIDO Y ACCIONES DEL COMENTARIO
+   Mensaje, asunto y botones de atención.
+   ====================================================================== */
+
+.comment-subject {
+  margin: 16px 0 8px;
+  color: var(--primary-2);
+  font-weight: 700;
+}
+
+.comment-message {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.65;
+  word-break: break-word;
+  flex: 1;
+}
+
+.comment-actions {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+
+.inline-form {
+  margin: 0;
+}
+
+.card-action {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 9px 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.card-action.primary:hover {
+  color: var(--success);
+  border-color: var(--success);
+}
+
+.card-action.danger:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+
+/* ======================================================================
+   SECCIÓN 12 — PANTALLA SIN RESULTADOS
+   Aviso cuando no existen comentarios.
+   ====================================================================== */
+
+.empty-state {
+  grid-column: 1/-1;
+  padding: 50px 20px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 22px;
+  color: var(--muted);
+}
+
+.empty-state i {
+  font-size: 2rem;
+  color: var(--primary-2);
+  margin-bottom: 10px;
+}
+
+.empty-state h3 {
+  color: var(--text);
+  font-size: 1.2rem;
+}
+
+
+/* ======================================================================
+   SECCIÓN 13 — ADAPTACIÓN A CELULARES Y TABLETAS
+   Distribución responsiva del módulo.
+   ====================================================================== */
+
+@media (max-width:1050px) {
+  .stats-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .comments-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filters-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .search-box {
+    grid-column: 1/-1;
+  }
+
+  .filter-action {
+    align-self: end;
+  }
+}
+
+@media (max-width:760px) {
+  .admin-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .admin-chip {
+    display: none;
+  }
+
+  .admin-shell {
+    width: 92vw;
+    padding-top: 22px;
+  }
+
+  .module-hero {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 24px;
+  }
+
+  .stats-grid, .filters-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-box {
+    grid-column: auto;
+  }
+
+  .toolbar-heading {
+    flex-direction: column;
+  }
+
+  .comment-card-head {
+    grid-template-columns: auto 1fr;
+  }
+
+  .status-chip {
+    grid-column: 1/-1;
+    width: max-content;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .action-btn {
+    justify-content: center;
+    flex: 1;
+  }
+}

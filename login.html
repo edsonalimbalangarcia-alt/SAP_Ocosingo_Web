@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<!--
+  GUÍA DE ESTUDIO DEL ARCHIVO
+  ARCHIVO: login.html
+  PARA QUÉ SIRVE: Pantalla de acceso del administrador.
+  QUÉ APRENDER AQUÍ: Formulario de login y diseño visual; la validación real ocurre en PHP.
+  NOTA: El diseño se conserva; sólo se retiraron los módulos fuera del alcance.
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Acceso administrativo a SAP Ocosingo.">
+  <title>Acceso administrativo | SAP Ocosingo</title>
+  <link rel="stylesheet" href="css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="css/googleapis.css">
+  <link rel="stylesheet" href="css/estiloPrincipal.css">
+  <link rel="stylesheet" href="css/styleLogin.css?v=20260925-2">
+  <link rel="stylesheet" href="css/sapDesignSystem.css?v=20260925-6">
+</head>
+<body class="login-page">
+
+  <header class="public-global-topbar login-global-topbar">
+    <a class="public-brand" href="index.html" aria-label="Volver al inicio de SAP Ocosingo">
+      <img id="login-logo" src="assets/img/logo.png" alt="SAP Ocosingo">
+      <span><strong>SAP Ocosingo</strong><small>Acceso administrativo</small></span>
+    </a>
+    <div class="public-global-actions">
+      <button id="theme-toggle" class="sap-top-utility" type="button"><i class="fas fa-moon" id="theme-icon"></i><span id="theme-text">Modo oscuro</span></button>
+      <a href="index.html" class="sap-top-utility"><i class="fas fa-home"></i><span>Inicio público</span></a>
+    </div>
+  </header>
+  <nav class="public-quick-nav sap-flat-quick-nav" aria-label="Navegación pública">
+    <a href="index.html"><i class="fas fa-home"></i><span>Inicio</span></a>
+    <a href="index.html#sistema"><i class="fas fa-info-circle"></i><span>Sistema</span></a>
+    <a href="index.html#avisos"><i class="fas fa-bullhorn"></i><span>Avisos</span></a>
+    <a href="index.html#funcionamiento"><i class="fas fa-route"></i><span>Cómo funciona</span></a>
+    <a href="index.html#comentarios"><i class="fas fa-comments"></i><span>Comentarios</span></a>
+    <a class="active" href="login.html" aria-current="page"><i class="fas fa-user-shield"></i><span>Acceso</span></a>
+  </nav>
+
+  <main class="login-main">
+    <div class="login-background"><img src="assets/img/fondo.png" alt=""></div>
+    <div class="login-overlay"></div>
+    <div class="container-fluid login-shell">
+      <section class="login-info-panel">
+        <span class="sap-eyebrow">Acceso restringido</span>
+        <h1>Panel administrativo de SAP Ocosingo</h1>
+        <p>Ingresa con una cuenta autorizada para administrar reportes, clientes, empleados, asistencia y avisos del servicio.</p>
+        <div class="login-context-list">
+          <div><i class="fas fa-clipboard-list"></i><span><strong>Reportes</strong><small>Prioriza incidencias y actualiza su estado.</small></span></div>
+          <div><i class="fas fa-user-clock"></i><span><strong>Personal</strong><small>Gestiona empleados y registra entradas y salidas.</small></span></div>
+        </div>
+        <div class="login-security-note"><i class="fas fa-shield-alt"></i><span>Este acceso es exclusivo para personal autorizado. Las contraseñas se validan en el servidor y no se muestran en la interfaz.</span></div>
+      </section>
+
+      <section class="login-card" aria-labelledby="login-title">
+        <div class="login-card-heading">
+          <span class="login-icon"><i class="fas fa-user-shield"></i></span>
+          <div><span class="sap-eyebrow">Bienvenido</span><h2 id="login-title">Iniciar sesión</h2></div>
+        </div>
+        <form action="modulos/controladorLogin.php" method="post" autocomplete="on">
+          <div class="input-group-custom">
+            <label for="usuario">Usuario</label>
+            <div class="login-input-wrap"><i class="fas fa-user"></i><input type="text" name="usuario" id="usuario" placeholder="Ej. administrador" autocomplete="username" required></div>
+          </div>
+          <div class="input-group-custom">
+            <label for="pass">Contraseña</label>
+            <div class="login-input-wrap"><i class="fas fa-lock"></i><input type="password" name="pass" id="pass" placeholder="Ingresa tu contraseña" autocomplete="current-password" required><button type="button" id="togglePassword" class="password-toggle" aria-label="Mostrar u ocultar contraseña"><i class="fas fa-eye"></i></button></div>
+          </div>
+          <button type="submit" class="btn-submit"><i class="fas fa-sign-in-alt"></i> Ingresar al sistema</button>
+        </form>
+        <!-- Recuperación de contraseña del administrador. -->
+        <div class="input-group-custom" style="text-align:center">
+          <a href="recuperar.php" class="forgot-password">¿Olvidaste tu contraseña?</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="login-footer"><span>© 2026 SAP Ocosingo · Ocosingo, Chiapas</span><a href="index.html#comentarios">Comentarios y sugerencias</a></footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const body = document.body;
+      const botonTema = document.getElementById('theme-toggle');
+      const iconoTema = document.getElementById('theme-icon');
+      const textoTema = document.getElementById('theme-text');
+      const logo = document.getElementById('login-logo');
+      const password = document.getElementById('pass');
+      const botonPassword = document.getElementById('togglePassword');
+
+      // Sólo cambia la apariencia de la página. No modifica la sesión ni la contraseña.
+      function pintarTema() {
+        const oscuro = body.classList.contains('dark-mode');
+        iconoTema.classList.toggle('fa-moon', !oscuro);
+        iconoTema.classList.toggle('fa-sun', oscuro);
+        textoTema.textContent = oscuro ? 'Modo claro' : 'Modo oscuro';
+        logo.src = oscuro ? 'assets/img/logoNocturno.png' : 'assets/img/logo.png';
+      }
+
+      // Recupera el tema que el usuario eligió anteriormente.
+      if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark-mode');
+      }
+      pintarTema();
+
+      botonTema.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
+        localStorage.setItem(
+          'theme',
+          body.classList.contains('dark-mode') ? 'dark' : 'light'
+        );
+        pintarTema();
+      });
+
+      // Muestra u oculta la contraseña únicamente en pantalla.
+      botonPassword.addEventListener('click', () => {
+        const visible = password.type === 'text';
+        password.type = visible ? 'password' : 'text';
+
+        const icono = botonPassword.querySelector('i');
+        icono.classList.toggle('fa-eye', visible);
+        icono.classList.toggle('fa-eye-slash', !visible);
+        botonPassword.setAttribute(
+          'aria-label',
+          visible ? 'Mostrar contraseña' : 'Ocultar contraseña'
+        );
+      });
+    });
+  </script>
+</body>
+</html>
